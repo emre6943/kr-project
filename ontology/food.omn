@@ -23,6 +23,12 @@ ObjectProperty: hasIngredient
     Domain: Dish
     Range: Ingredient
 
+ObjectProperty: hasMainIngredient
+    Annotations: rdfs:comment "Links a dish to its main ingredient, the one the dish is built around. A sub-property of hasIngredient: a main ingredient is always also an ingredient, so the reasoner carries every hasMainIngredient fact over to hasIngredient (and so into the closure axioms and the diet classes)."
+    SubPropertyOf: hasIngredient
+    Domain: Dish
+    Range: Ingredient
+
 ObjectProperty: isIngredientOf
     Annotations: rdfs:comment "Links an ingredient to a dish it is used in."
     InverseOf: hasIngredient
@@ -53,8 +59,10 @@ Individual: AmericanCuisine
     Types: Cuisine
 Individual: BritishCuisine
     Types: Cuisine
+Individual: IndianCuisine
+    Types: Cuisine
 
-DifferentIndividuals: TurkishCuisine, ItalianCuisine, AmericanCuisine, BritishCuisine
+DifferentIndividuals: TurkishCuisine, ItalianCuisine, AmericanCuisine, BritishCuisine, IndianCuisine
 
 
 # ---------------------------------------------------------------------------
@@ -166,6 +174,25 @@ Class: Lettuce
     SubClassOf: Vegetable
 Class: Parsley
     SubClassOf: Vegetable
+Class: Ginger
+    SubClassOf: Vegetable
+Class: Cauliflower
+    SubClassOf: Vegetable
+Class: Cumin
+    Annotations: rdfs:comment "Common Indian cooking spice."
+    SubClassOf: Vegetable
+Class: Coriander
+    Annotations: rdfs:comment "Coriander leaves or ground coriander used in Indian cooking."
+    SubClassOf: Vegetable
+Class: GaramMasala
+    Annotations: rdfs:comment "A blend of ground Indian spices."
+    SubClassOf: Vegetable
+Class: Cardamom
+    Annotations: rdfs:comment "Common Indian cooking spice."
+    SubClassOf: Vegetable
+Class: Cinnamon
+    Annotations: rdfs:comment "Common Indian cooking spice."
+    SubClassOf: Vegetable
 
 # Fruits
 Class: Apple
@@ -203,6 +230,9 @@ Class: PizzaDough
     SubClassOf: Grain
 Class: Pasta
     SubClassOf: Grain
+Class: BasmatiRice
+    Annotations: rdfs:comment "Long-grain rice commonly used for biryani."
+    SubClassOf: Rice
 
 # Legumes
 Class: Chickpea
@@ -259,6 +289,12 @@ Class: Yogurt
     SubClassOf: Dairy
 Class: Butter
     SubClassOf: Dairy
+Class: Paneer
+    Annotations: rdfs:comment "Fresh Indian cheese made from milk."
+    SubClassOf: Dairy
+Class: Cream
+    Annotations: rdfs:comment "Dairy cream used in some Indian curries and soups."
+    SubClassOf: Dairy
 
 # Eggs
 Class: ChickenEgg
@@ -291,11 +327,22 @@ Class: VegetarianDish
 Class: VeganDish
     EquivalentTo: Dish and (hasIngredient only (PlantIngredient or Mushroom))
 
+Class: LambDish
+    Annotations: rdfs:comment "Uses the sub-property hasMainIngredient. Iskender is NOT inferred here: its main ingredient is lamb or beef, which does not entail lamb."
+    EquivalentTo: Dish and (hasMainIngredient some Lamb)
+
+Class: VegetableBasedDish
+    Annotations: rdfs:comment "A dish built around a vegetable, e.g. eggplant dishes."
+    EquivalentTo: Dish and (hasMainIngredient some Vegetable)
+
 Class: TurkishDish
     EquivalentTo: Dish and (hasCuisine value TurkishCuisine)
 
 Class: ItalianDish
     EquivalentTo: Dish and (hasCuisine value ItalianCuisine)
+
+Class: IndianDish
+    EquivalentTo: Dish and (hasCuisine value IndianCuisine)
 
 
 # ---------------------------------------------------------------------------
@@ -340,6 +387,12 @@ Class: Burger
         (hasIngredient some BurgerBun),
         (hasCuisine value AmericanCuisine)
 
+Class: IndianCurry
+    Annotations: rdfs:comment "Dish family for Indian curries; members add their fixed ingredient closure."
+    SubClassOf:
+        Dish,
+        (hasCuisine value IndianCuisine)
+
 
 # ---------------------------------------------------------------------------
 # Dishes. The original recipes list what they contain ("some") and close the list
@@ -359,17 +412,18 @@ Class: AdanaKebab
     Annotations: rdfs:label "Adana kebap"@tr
     SubClassOf:
         Kebab,
-        (hasIngredient some Lamb),
+        (hasMainIngredient some Lamb),
         (hasIngredient some ChiliPepper),
         (hasIngredient some Onion),
         (hasIngredient some Lavash),
-        (hasIngredient only (Lamb or ChiliPepper or Onion or Lavash))
+        (hasIngredient some Tomato),
+        (hasIngredient only (Lamb or ChiliPepper or Onion or Lavash or Tomato))
 
 Class: Beyti
     Annotations: rdfs:label "Beyti"@tr
     SubClassOf:
         Kebab,
-        (hasIngredient some Lamb),
+        (hasMainIngredient some Lamb),
         (hasIngredient some Garlic),
         (hasIngredient some Lavash),
         (hasIngredient some Tomato),
@@ -381,7 +435,7 @@ Class: Iskender
     Annotations: rdfs:label "İskender"@tr
     SubClassOf:
         Kebab,
-        (hasIngredient some (Lamb or Beef)),
+        (hasMainIngredient some (Lamb or Beef)),
         (hasIngredient some Pide),
         (hasIngredient some Tomato),
         (hasIngredient some Yogurt),
@@ -392,7 +446,7 @@ Class: Tandir
     Annotations: rdfs:label "Tandır"@tr
     SubClassOf:
         Kebab,
-        (hasIngredient some Lamb),
+        (hasMainIngredient some Lamb),
         (hasIngredient only (Lamb))
 
 Class: Kokorec
@@ -509,7 +563,7 @@ Class: Karniyarik
     Annotations: rdfs:label "Karnıyarık"@tr
     SubClassOf:
         Dish,
-        (hasIngredient some Eggplant),
+        (hasMainIngredient some Eggplant),
         (hasIngredient some Beef),
         (hasIngredient some Onion),
         (hasIngredient some Tomato),
@@ -521,7 +575,7 @@ Class: ImamBayildi
     Annotations: rdfs:label "İmam bayıldı"@tr
     SubClassOf:
         Dish,
-        (hasIngredient some Eggplant),
+        (hasMainIngredient some Eggplant),
         (hasIngredient some Onion),
         (hasIngredient some Tomato),
         (hasIngredient some Garlic),
@@ -543,7 +597,7 @@ Class: MercimekCorbasi
     Annotations: rdfs:label "Mercimek çorbası"@tr
     SubClassOf:
         Dish,
-        (hasIngredient some Lentil),
+        (hasMainIngredient some Lentil),
         (hasIngredient some Onion),
         (hasIngredient some Carrot),
         (hasIngredient some Butter),
@@ -554,7 +608,7 @@ Class: Pilav
     Annotations: rdfs:label "Pilav"@tr
     SubClassOf:
         Dish,
-        (hasIngredient some Rice),
+        (hasMainIngredient some Rice),
         (hasIngredient some Butter),
         (hasCuisine value TurkishCuisine),
         (hasIngredient only (Rice or Butter))
@@ -601,7 +655,7 @@ Class: ChickpeaBurger
     SubClassOf:
         Burger,
         (hasIngredient some BurgerBun),
-        (hasIngredient some Chickpea),
+        (hasMainIngredient some Chickpea),
         (hasIngredient some Onion),
         (hasIngredient some Tomato),
         (hasIngredient some Lettuce),
@@ -610,7 +664,7 @@ Class: ChickpeaBurger
 Class: Steak
     SubClassOf:
         Dish,
-        (hasIngredient some Beef),
+        (hasMainIngredient some Beef),
         (hasIngredient some Butter),
         (hasIngredient some Garlic),
         (hasIngredient only (Beef or Butter or Garlic))
@@ -640,7 +694,7 @@ Class: MushroomRisotto
 Class: FishAndChips
     SubClassOf:
         Dish,
-        (hasIngredient some Cod),
+        (hasMainIngredient some Cod),
         (hasIngredient some Potato),
         (hasIngredient some Wheat),
         (hasCuisine value BritishCuisine),
@@ -652,6 +706,115 @@ Class: Omelette
         (hasIngredient some ChickenEgg),
         (hasIngredient some Butter),
         (hasIngredient only (ChickenEgg or Butter))
+
+
+# Indian dishes
+Class: PaneerCurry
+    Annotations: rdfs:comment "North Indian-style paneer curry; a vegetarian curry with paneer, tomato, onion, ginger, garlic and cream."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some Paneer),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Ginger),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cream),
+        (hasIngredient some GaramMasala),
+        (hasIngredient only (Paneer or Tomato or Onion or Ginger or Garlic or Cream or GaramMasala))
+
+Class: VegBiryani
+    Annotations: rdfs:comment "Vegetarian rice dish made with basmati rice and mixed vegetables and spices."
+    SubClassOf:
+        Dish,
+        (hasMainIngredient some BasmatiRice),
+        (hasIngredient some Potato),
+        (hasIngredient some Carrot),
+        (hasIngredient some Onion),
+        (hasIngredient some Tomato),
+        (hasIngredient some Yogurt),
+        (hasIngredient some Cardamom),
+        (hasIngredient some Cinnamon),
+        (hasIngredient some Cumin),
+        (hasCuisine value IndianCuisine),
+        (hasIngredient only (BasmatiRice or Potato or Carrot or Onion or Tomato or Yogurt or Cardamom or Cinnamon or Cumin))
+
+Class: TomatoSoup
+    Annotations: rdfs:comment "Vegetarian tomato soup made with tomato, onion, garlic, cream and herbs."
+    SubClassOf:
+        Dish,
+        (hasMainIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cream),
+        (hasIngredient some Coriander),
+        (hasCuisine value IndianCuisine),
+        (hasIngredient only (Tomato or Onion or Garlic or Cream or Coriander))
+
+Class: Chole
+    Annotations: rdfs:comment "Chickpea curry made with chickpeas, tomato, onion, ginger and Indian spices."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some Chickpea),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Ginger),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cumin),
+        (hasIngredient some Coriander),
+        (hasIngredient some GaramMasala),
+        (hasIngredient only (Chickpea or Tomato or Onion or Ginger or Garlic or Cumin or Coriander or GaramMasala))
+
+Class: Rajma
+    Annotations: rdfs:comment "Kidney-bean curry made with tomato, onion, ginger and Indian spices."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some KidneyBean),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Ginger),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cumin),
+        (hasIngredient some GaramMasala),
+        (hasIngredient only (KidneyBean or Tomato or Onion or Ginger or Garlic or Cumin or GaramMasala))
+
+Class: DalTadka
+    Annotations: rdfs:comment "Tempered lentils made with lentils, tomato, onion, garlic and cumin."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some Lentil),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cumin),
+        (hasIngredient some Coriander),
+        (hasCuisine value IndianCuisine),
+        (hasIngredient only (Lentil or Tomato or Onion or Garlic or Cumin or Coriander))
+
+Class: AlooGobi
+    Annotations: rdfs:comment "Potato and cauliflower curry made with tomato and Indian spices."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some Potato),
+        (hasIngredient some Cauliflower),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Ginger),
+        (hasIngredient some Cumin),
+        (hasIngredient some Coriander),
+        (hasIngredient only (Potato or Cauliflower or Tomato or Onion or Ginger or Cumin or Coriander))
+
+Class: PalakPaneer
+    Annotations: rdfs:comment "Paneer cooked in a spinach sauce with tomato, onion, cream and Indian spices."
+    SubClassOf:
+        IndianCurry,
+        (hasMainIngredient some Paneer),
+        (hasIngredient some Spinach),
+        (hasIngredient some Tomato),
+        (hasIngredient some Onion),
+        (hasIngredient some Garlic),
+        (hasIngredient some Cream),
+        (hasIngredient some GaramMasala),
+        (hasIngredient only (Paneer or Spinach or Tomato or Onion or Garlic or Cream or GaramMasala))
 
 
 # ---------------------------------------------------------------------------
@@ -698,6 +861,18 @@ Individual: V
         likes some TuscanChicken,
         likes some HummusWithVegetables
 
+Individual: AnshulRao
+    Types:
+        VegetarianPerson,
+        likes some PaneerCurry,
+        likes some VegBiryani,
+        likes some TomatoSoup,
+        likes some Chole,
+        likes some Rajma,
+        likes some DalTadka,
+        likes some AlooGobi,
+        likes some PalakPaneer
+
 # A liked dish is turned into suggestions through a logical notion of
 # similarity: the same family (Iskender, Beyti -> Kebab) or the same cuisine
 # (Pizza -> Italian). Never a similarity score.
@@ -713,3 +888,7 @@ Class: SuggestionForSaketh
 Class: SuggestionForV
     Annotations: rdfs:comment "Profile of V: likes pesto, spaghetti, pizza, Tuscan chicken and hummus with vegetables. Includes those dishes, dishes with pesto, and the original Italian cuisine suggestions. Manually maintained independently of likes."
     EquivalentTo: Dish and (Pizza or Spaghetti or TuscanChicken or HummusWithVegetables or (hasIngredient some Pesto) or (hasCuisine value ItalianCuisine))
+
+Class: SuggestionForAnshulRao
+    Annotations: rdfs:comment "Profile of AnshulRao: vegetarian dishes that are Indian, contain a specifically liked dish ingredient, or belong to a liked Indian curry/biryani/soup family. The profile is kept consistent with the person's manually maintained likes."
+    EquivalentTo: VegetarianDish and ((hasCuisine value IndianCuisine) or (hasIngredient some (Paneer or BasmatiRice or Tomato or Chickpea or KidneyBean or Lentil or Potato or Spinach)) or PaneerCurry or VegBiryani or TomatoSoup or Chole or Rajma or DalTadka or AlooGobi or PalakPaneer)

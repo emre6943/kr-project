@@ -36,6 +36,28 @@ HummusWithVegetables must not be inferred as VeganDish or VegetarianDish: withou
 a closure axiom its additional ingredients are unknown. Lack of classification
 is not proof that it is non-vegan or non-vegetarian.
 
+## AnshulRao Indian preference checks
+
+| DL Query | Expected concrete dish subclasses (complete set) |
+|---|---|
+| `SuggestionForAnshulRao` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, PalakPaneer, plus any other closed vegetarian dish assigned to IndianCuisine or containing one of the profiled ingredients |
+| `Dish and (hasCuisine value IndianCuisine)` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, PalakPaneer |
+| `VeganDish` | The eight dishes only if every ingredient is in PlantIngredient or Mushroom; paneer, yogurt and cream are dairy, so dairy-containing dishes are not vegan. |
+| `VegetarianDish` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, and PalakPaneer are expected under the closure axioms. |
+
+For likes instance checks:
+
+- `Person and (likes some PaneerCurry)` should return `AnshulRao` only.
+- `Person and (likes some VegBiryani)` should return `AnshulRao` only.
+- `Person and (likes some TomatoSoup)` should return `AnshulRao` only.
+- `Person and (likes some Chole)` should return `AnshulRao` only.
+- `Person and (likes some Rajma)` should return `AnshulRao` only.
+- `Person and (likes some DalTadka)` should return `AnshulRao` only.
+- `Person and (likes some AlooGobi)` should return `AnshulRao` only.
+- `Person and (likes some PalakPaneer)` should return `AnshulRao` only.
+
+Run HermiT before relying on these results. Closed recipes with dairy are vegetarian but not vegan.
+
 ## Liked foods
 
 For `Person and (likes some Pesto)`, select Instances: expect V only.

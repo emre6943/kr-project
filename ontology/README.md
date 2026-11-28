@@ -114,3 +114,20 @@ Likes and suggestion profiles are maintained separately: changing V's likes does
 update SuggestionForV automatically. Pesto has an unspecified recipe; Spaghetti,
 TuscanChicken and HummusWithVegetables have partial recipes without closure axioms,
 so no vegetarian or vegan classification is assumed for them.
+
+## AnshulRao's Indian food profile
+
+AnshulRao is modeled as a `VegetarianPerson` who likes eight Indian dishes:
+
+- `PaneerCurry`
+- `VegBiryani`
+- `TomatoSoup`
+- `Chole`
+- `Rajma`
+- `DalTadka`
+- `AlooGobi`
+- `PalakPaneer`
+
+These dishes use `IndianCuisine` and have fixed ingredient lists plus closure axioms, so HermiT can infer that they are vegetarian. Standard ingredients include paneer, tomato, onion, ginger, garlic, cream, basmati rice, chickpeas, kidney beans, lentils, potato, cauliflower and spinach. The profile `SuggestionForAnshulRao` is limited to `VegetarianDish` and matches Indian cuisine, the directly liked dishes, or dishes containing one of the representative liked ingredients.
+
+The new ingredient and dish names raise the ontology beyond the original 116 classes. Run a fresh HermiT classification before relying on or reporting exact totals.
