@@ -16,3 +16,7 @@ One row per use.
 | 2026-11-16 | Codex | Reorganized food classes without changing their axioms, added manual DL queries with expected results |
 | 2026-11-16 | AI Overleaf | Used assistant only to show format for Springer LNCS |
 | 2026-11-28 | GitHub Copilot | Added AnshulRao's Indian food preferences, detailed vegetarian dish recipes, IndianCuisine, and the SuggestionForAnshulRao OWL profile; updated project documentation and queries |
+| 2026-11-28 | GitHub Copilot | Added a qualified minimum-cardinality OWL construct and updated ontology verification metrics/checklist documentation for live Protégé testing |
+| 2026-11-28 | GitHub Copilot | Started the second formalism by creating a Nemo Datalog knowledge base and documentation for dishes, diets and recommendations |
+| 2026-11-29 | GitHub Copilot | Expanded the Nemo knowledge base to more OWL dishes, added dish-family/shared-ingredient/main-ingredient rules, partial-dish handling and an automated pass/fail test script |
+| 2026-11-29 | GitHub Copilot | Added Nemo allergy/dislike safety predicates and JSON evidence generation for reproducible report results |

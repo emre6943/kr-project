@@ -63,3 +63,29 @@ Run HermiT before relying on these results. Closed recipes with dairy are vegeta
 For `Person and (likes some Pesto)`, select Instances: expect V only.
 For `Person and (likes some Spaghetti)`, select Instances: expect V only.
 These instance queries check the likes assertions, independently of suggestion profiles.
+
+## Beyond-ALC cardinality check
+
+Run this DL query with `Subclasses` selected:
+
+```text
+MultiIngredientVegetableDish
+```
+
+A concrete dish is expected only if at least three separate asserted `hasIngredient` values are members of `Vegetable`.
+Record the actual returned dishes after HermiT classification.
+
+## Live verification status
+
+The following values must be copied from the live Protégé/HermiT session:
+
+- Consistency status
+- Unsatisfiable named classes
+- HermiT reasoning/classification time
+- Actual `SuggestionForAnshulRao` subclasses
+- Actual `VegetarianDish` subclasses
+- Actual `VeganDish` subclasses
+- Actual `IndianDish` subclasses
+- Actual `MultiIngredientVegetableDish` subclasses
+
+This file contains expected results, not a substitute for screenshots or the live reasoner. Capture the Protégé screenshots and replace expectation-only notes with observed results before submission.

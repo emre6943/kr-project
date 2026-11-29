@@ -1,0 +1,430 @@
+% Food knowledge base in Nemo Datalog
+% Ground facts use predicate(arguments).
+
+% Dishes
+Dish(PaneerCurry).
+Dish(VegBiryani).
+Dish(TomatoSoup).
+Dish(Chole).
+Dish(Rajma).
+Dish(DalTadka).
+Dish(AlooGobi).
+Dish(PalakPaneer).
+Dish(MargheritaPizza).
+Dish(MushroomPizza).
+Dish(SpaghettiBolognese).
+Dish(FishAndChips).
+Dish(ImamBayildi).
+Dish(ChickpeaBurger).
+Dish(AdanaKebab).
+Dish(Beyti).
+Dish(Iskender).
+Dish(Tandir).
+Dish(Kokorec).
+Dish(PeynirliBorek).
+Dish(IspanakliBorek).
+Dish(KiymaliBorek).
+Dish(PatatesliBorek).
+Dish(SuBoregi).
+Dish(SigaraBoregi).
+Dish(PeynirliGozleme).
+Dish(IspanakliGozleme).
+Dish(KiymaliGozleme).
+Dish(PatatesliGozleme).
+Dish(Karniyarik).
+Dish(Menemen).
+Dish(MercimekCorbasi).
+Dish(Pilav).
+Dish(Hamburger).
+Dish(Cheeseburger).
+Dish(Steak).
+Dish(MushroomRisotto).
+Dish(Omelette).
+Dish(TuscanChicken).
+Dish(HummusWithVegetables).
+
+% Ingredient membership
+ingredient(PaneerCurry,Paneer).
+ingredient(PaneerCurry,Tomato).
+ingredient(PaneerCurry,Onion).
+ingredient(PaneerCurry,Ginger).
+ingredient(PaneerCurry,Garlic).
+ingredient(PaneerCurry,Cream).
+ingredient(PaneerCurry,GaramMasala).
+
+ingredient(VegBiryani,BasmatiRice).
+ingredient(VegBiryani,Potato).
+ingredient(VegBiryani,Carrot).
+ingredient(VegBiryani,Onion).
+ingredient(VegBiryani,Tomato).
+ingredient(VegBiryani,Yogurt).
+ingredient(VegBiryani,Cardamom).
+ingredient(VegBiryani,Cinnamon).
+ingredient(VegBiryani,Cumin).
+
+ingredient(TomatoSoup,Tomato).
+ingredient(TomatoSoup,Onion).
+ingredient(TomatoSoup,Garlic).
+ingredient(TomatoSoup,Cream).
+ingredient(TomatoSoup,Coriander).
+
+ingredient(Chole,Chickpea).
+ingredient(Chole,Tomato).
+ingredient(Chole,Onion).
+ingredient(Chole,Ginger).
+ingredient(Chole,Garlic).
+ingredient(Chole,Cumin).
+ingredient(Chole,Coriander).
+ingredient(Chole,GaramMasala).
+
+ingredient(Rajma,KidneyBean).
+ingredient(Rajma,Tomato).
+ingredient(Rajma,Onion).
+ingredient(Rajma,Ginger).
+ingredient(Rajma,Garlic).
+ingredient(Rajma,Cumin).
+ingredient(Rajma,GaramMasala).
+
+ingredient(DalTadka,Lentil).
+ingredient(DalTadka,Tomato).
+ingredient(DalTadka,Onion).
+ingredient(DalTadka,Garlic).
+ingredient(DalTadka,Cumin).
+ingredient(DalTadka,Coriander).
+
+ingredient(AlooGobi,Potato).
+ingredient(AlooGobi,Cauliflower).
+ingredient(AlooGobi,Tomato).
+ingredient(AlooGobi,Onion).
+ingredient(AlooGobi,Ginger).
+ingredient(AlooGobi,Cumin).
+ingredient(AlooGobi,Coriander).
+
+ingredient(PalakPaneer,Paneer).
+ingredient(PalakPaneer,Spinach).
+ingredient(PalakPaneer,Tomato).
+ingredient(PalakPaneer,Onion).
+ingredient(PalakPaneer,Garlic).
+ingredient(PalakPaneer,Cream).
+ingredient(PalakPaneer,GaramMasala).
+
+ingredient(MargheritaPizza,Tomato).
+ingredient(MargheritaPizza,Cheese).
+ingredient(MargheritaPizza,PizzaDough).
+ingredient(MushroomPizza,Mushroom).
+ingredient(MushroomPizza,Cheese).
+ingredient(MushroomPizza,PizzaDough).
+ingredient(SpaghettiBolognese,Pasta).
+ingredient(SpaghettiBolognese,Beef).
+ingredient(SpaghettiBolognese,Tomato).
+ingredient(FishAndChips,Cod).
+ingredient(FishAndChips,Potato).
+ingredient(FishAndChips,Wheat).
+ingredient(ImamBayildi,Eggplant).
+ingredient(ImamBayildi,Tomato).
+ingredient(ImamBayildi,Onion).
+ingredient(ChickpeaBurger,Chickpea).
+ingredient(ChickpeaBurger,BurgerBun).
+ingredient(AdanaKebab,Lamb).
+ingredient(AdanaKebab,ChiliPepper).
+ingredient(AdanaKebab,Onion).
+ingredient(AdanaKebab,Lavash).
+ingredient(AdanaKebab,Tomato).
+
+ingredient(Beyti,Lamb).
+ingredient(Beyti,Garlic).
+ingredient(Beyti,Lavash).
+ingredient(Beyti,Tomato).
+ingredient(Beyti,Yogurt).
+ingredient(Beyti,Butter).
+
+ingredient(Iskender,Lamb).
+ingredient(Iskender,Beef).
+ingredient(Iskender,Pide).
+ingredient(Iskender,Tomato).
+ingredient(Iskender,Yogurt).
+ingredient(Iskender,Butter).
+
+ingredient(Tandir,Lamb).
+ingredient(Kokorec,LambIntestine).
+ingredient(Kokorec,Bread).
+ingredient(Kokorec,Tomato).
+ingredient(Kokorec,ChiliPepper).
+
+ingredient(PeynirliBorek,Yufka).
+ingredient(PeynirliBorek,Cheese).
+ingredient(PeynirliBorek,ChickenEgg).
+ingredient(PeynirliBorek,Butter).
+ingredient(IspanakliBorek,Yufka).
+ingredient(IspanakliBorek,Spinach).
+ingredient(IspanakliBorek,Cheese).
+ingredient(IspanakliBorek,Onion).
+ingredient(IspanakliBorek,ChickenEgg).
+ingredient(KiymaliBorek,Yufka).
+ingredient(KiymaliBorek,Beef).
+ingredient(KiymaliBorek,Onion).
+ingredient(PatatesliBorek,Yufka).
+ingredient(PatatesliBorek,Potato).
+ingredient(PatatesliBorek,Onion).
+ingredient(SuBoregi,Yufka).
+ingredient(SuBoregi,Cheese).
+ingredient(SuBoregi,ChickenEgg).
+ingredient(SuBoregi,Butter).
+ingredient(SuBoregi,Milk).
+ingredient(SuBoregi,Parsley).
+ingredient(SigaraBoregi,Yufka).
+ingredient(SigaraBoregi,Cheese).
+ingredient(SigaraBoregi,Parsley).
+
+ingredient(PeynirliGozleme,Yufka).
+ingredient(PeynirliGozleme,Cheese).
+ingredient(PeynirliGozleme,Butter).
+ingredient(IspanakliGozleme,Yufka).
+ingredient(IspanakliGozleme,Spinach).
+ingredient(IspanakliGozleme,Cheese).
+ingredient(IspanakliGozleme,Butter).
+ingredient(KiymaliGozleme,Yufka).
+ingredient(KiymaliGozleme,Beef).
+ingredient(KiymaliGozleme,Onion).
+ingredient(KiymaliGozleme,Butter).
+ingredient(PatatesliGozleme,Yufka).
+ingredient(PatatesliGozleme,Potato).
+ingredient(PatatesliGozleme,Onion).
+ingredient(PatatesliGozleme,ChiliPepper).
+
+ingredient(Karniyarik,Eggplant).
+ingredient(Karniyarik,Beef).
+ingredient(Karniyarik,Onion).
+ingredient(Karniyarik,Tomato).
+ingredient(Karniyarik,BellPepper).
+ingredient(Menemen,ChickenEgg).
+ingredient(Menemen,Tomato).
+ingredient(Menemen,BellPepper).
+ingredient(Menemen,Onion).
+ingredient(MercimekCorbasi,Lentil).
+ingredient(MercimekCorbasi,Onion).
+ingredient(MercimekCorbasi,Carrot).
+ingredient(MercimekCorbasi,Butter).
+ingredient(Pilav,Rice).
+ingredient(Pilav,Butter).
+
+ingredient(Hamburger,BurgerBun).
+ingredient(Hamburger,Beef).
+ingredient(Hamburger,Onion).
+ingredient(Hamburger,Tomato).
+ingredient(Hamburger,Lettuce).
+ingredient(Cheeseburger,BurgerBun).
+ingredient(Cheeseburger,Beef).
+ingredient(Cheeseburger,Cheese).
+ingredient(Cheeseburger,Onion).
+ingredient(Cheeseburger,Tomato).
+ingredient(Cheeseburger,Lettuce).
+ingredient(Steak,Beef).
+ingredient(Steak,Butter).
+ingredient(Steak,Garlic).
+ingredient(MushroomRisotto,Rice).
+ingredient(MushroomRisotto,Portobello).
+ingredient(MushroomRisotto,Cheese).
+ingredient(MushroomRisotto,Butter).
+ingredient(MushroomRisotto,Onion).
+ingredient(Omelette,ChickenEgg).
+ingredient(Omelette,Butter).
+ingredient(TuscanChicken,Chicken).
+ingredient(HummusWithVegetables,Chickpea).
+ingredient(HummusWithVegetables,Vegetable).
+
+% Partial recipes intentionally have unknown additional ingredients.
+partialDish(TuscanChicken).
+partialDish(HummusWithVegetables).
+
+% Ingredient category facts
+meat(Beef).
+meat(Chicken).
+meat(Lamb).
+meat(Pork).
+meat(LambIntestine).
+meat(Offal).
+meat(TurkeyMeat).
+seafood(Cod).
+seafood(Salmon).
+seafood(Tuna).
+seafood(Shrimp).
+dairy(Paneer).
+dairy(Cream).
+dairy(Cheese).
+dairy(Yogurt).
+dairy(Milk).
+dairy(Butter).
+egg(ChickenEgg).
+mushroom(ButtonMushroom).
+mushroom(Portobello).
+
+% Cuisines
+cuisine(PaneerCurry,Indian).
+cuisine(VegBiryani,Indian).
+cuisine(TomatoSoup,Indian).
+cuisine(Chole,Indian).
+cuisine(Rajma,Indian).
+cuisine(DalTadka,Indian).
+cuisine(AlooGobi,Indian).
+cuisine(PalakPaneer,Indian).
+cuisine(MargheritaPizza,Italian).
+cuisine(MushroomPizza,Italian).
+cuisine(SpaghettiBolognese,Italian).
+cuisine(FishAndChips,British).
+cuisine(AdanaKebab,Turkish).
+cuisine(Beyti,Turkish).
+cuisine(Iskender,Turkish).
+cuisine(Tandir,Turkish).
+cuisine(Kokorec,Turkish).
+cuisine(PeynirliBorek,Turkish).
+cuisine(IspanakliBorek,Turkish).
+cuisine(KiymaliBorek,Turkish).
+cuisine(PatatesliBorek,Turkish).
+cuisine(SuBoregi,Turkish).
+cuisine(SigaraBoregi,Turkish).
+cuisine(PeynirliGozleme,Turkish).
+cuisine(IspanakliGozleme,Turkish).
+cuisine(KiymaliGozleme,Turkish).
+cuisine(PatatesliGozleme,Turkish).
+cuisine(Karniyarik,Turkish).
+cuisine(ImamBayildi,Turkish).
+cuisine(Menemen,Turkish).
+cuisine(MercimekCorbasi,Turkish).
+cuisine(Pilav,Turkish).
+cuisine(Hamburger,American).
+cuisine(Cheeseburger,American).
+cuisine(ChickpeaBurger,American).
+cuisine(Steak,American).
+cuisine(MushroomRisotto,Italian).
+cuisine(Omelette,French).
+cuisine(TuscanChicken,Italian).
+cuisine(HummusWithVegetables,MiddleEastern).
+
+% People and likes
+vegetarianPerson(Saketh).
+vegetarianPerson(AnshulRao).
+
+likes(Emre,Eggplant).
+likes(Emre,Iskender).
+likes(Emre,Burger).
+likes(Saketh,Potato).
+likes(Saketh,Spinach).
+likes(V,Pizza).
+likes(V,Pesto).
+likes(V,Spaghetti).
+likes(V,TuscanChicken).
+likes(V,HummusWithVegetables).
+likes(AnshulRao,PaneerCurry).
+likes(AnshulRao,VegBiryani).
+likes(AnshulRao,TomatoSoup).
+likes(AnshulRao,Chole).
+likes(AnshulRao,Rajma).
+likes(AnshulRao,DalTadka).
+likes(AnshulRao,AlooGobi).
+likes(AnshulRao,PalakPaneer).
+
+% Optional allergy and dislike support.
+% TestPerson is used only to demonstrate safety filtering and is not a real team member.
+likes(TestPerson,TomatoSoup).
+allergicTo(TestPerson,Cream).
+dislikes(TestPerson,Cheese).
+
+containsIngredient(?Dish,?Ingredient) :- ingredient(?Dish,?Ingredient).
+allergyViolation(?Person,?Dish) :- allergicTo(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
+dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
+
+safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+
+% Vegetarian dishes: a dish is vegetarian if it contains neither meat nor seafood.
+vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~dishContainsCategory(?Dish,meatCategory), ~dishContainsCategory(?Dish,seafoodCategory).
+
+dishContainsCategory(?Dish,meatCategory) :- ingredient(?Dish,?Ingredient), meat(?Ingredient).
+dishContainsCategory(?Dish,seafoodCategory) :- ingredient(?Dish,?Ingredient), seafood(?Ingredient).
+
+% Vegan dishes exclude meat, seafood and dairy.
+dishContainsCategory(?Dish,dairyCategory) :- ingredient(?Dish,?Ingredient), dairy(?Ingredient).
+dishContainsCategory(?Dish,eggCategory) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
+veganDish(?Dish) :- vegetarianDish(?Dish), ~dishContainsCategory(?Dish,dairyCategory), ~dishContainsCategory(?Dish,eggCategory).
+
+% Shared-ingredient, dish-family and main-ingredient similarity.
+sharedIngredient(?Dish1,?Dish2) :- ingredient(?Dish1,?Ingredient), ingredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
+sameFamily(?Dish1,?Dish2) :- family(?Family,?Dish1), family(?Family,?Dish2), ?Dish1 != ?Dish2.
+sameMainIngredient(?Dish1,?Dish2) :- mainIngredient(?Dish1,?Ingredient), mainIngredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
+
+% Direct and ingredient-based suggestions.
+suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), Dish(?Dish), ?LikedDish = ?Dish.
+suggest(?Person,?Dish) :- likes(?Person,?LikedFood), Dish(?LikedFood), Dish(?Dish), ingredient(?Dish,?LikedFood).
+suggest(?Person,?Dish) :- likes(?Person,?LikedIngredient), ingredient(?Dish,?LikedIngredient), Dish(?Dish).
+
+% Cuisines provide a general similarity rule for liked dishes.
+sameCuisine(?Dish1,?Dish2) :- cuisine(?Dish1,?Cuisine), cuisine(?Dish2,?Cuisine), ?Dish1 != ?Dish2.
+suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), sameCuisine(?LikedDish,?Dish).
+
+% Vegetarian people receive only vegetarian dishes.
+vegetarianSuggestion(?Person,?Dish) :- vegetarianPerson(?Person), suggest(?Person,?Dish), vegetarianDish(?Dish).
+
+% Dish similarity recommendation rules.
+suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sharedIngredient(?LikedDish,?Dish), ?LikedDish != ?Dish.
+suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameFamily(?LikedDish,?Dish).
+suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameMainIngredient(?LikedDish,?Dish).
+
+% Useful output predicates.
+@output vegetarianDish.
+@output veganDish.
+@output suggest.
+@output vegetarianSuggestion.
+@output sameCuisine.
+@output family.
+@output mainIngredient.
+@output sharedIngredient.
+@output sameFamily.
+@output sameMainIngredient.
+@output allergyViolation.
+@output dislikeViolation.
+@output safeSuggestion.
+@output vegetarianSafeSuggestion.
+
+% Dish families and main ingredients
+family(Kebab,AdanaKebab).
+family(Kebab,Beyti).
+family(Kebab,Iskender).
+family(Kebab,Tandir).
+family(Borek,PeynirliBorek).
+family(Borek,IspanakliBorek).
+family(Borek,KiymaliBorek).
+family(Borek,PatatesliBorek).
+family(Borek,SuBoregi).
+family(Borek,SigaraBoregi).
+family(Gozleme,PeynirliGozleme).
+family(Gozleme,IspanakliGozleme).
+family(Gozleme,KiymaliGozleme).
+family(Gozleme,PatatesliGozleme).
+family(Burger,Hamburger).
+family(Burger,Cheeseburger).
+family(Burger,ChickpeaBurger).
+family(Pizza,MargheritaPizza).
+family(Pizza,MushroomPizza).
+family(Spaghetti,SpaghettiBolognese).
+
+mainIngredient(AdanaKebab,Lamb).
+mainIngredient(Beyti,Lamb).
+mainIngredient(Iskender,Lamb).
+mainIngredient(Tandir,Lamb).
+mainIngredient(Karniyarik,Eggplant).
+mainIngredient(ImamBayildi,Eggplant).
+mainIngredient(MercimekCorbasi,Lentil).
+mainIngredient(Pilav,Rice).
+mainIngredient(Cheeseburger,Beef).
+mainIngredient(Hamburger,Beef).
+mainIngredient(Steak,Beef).
+mainIngredient(ChickpeaBurger,Chickpea).
+mainIngredient(PaneerCurry,Paneer).
+mainIngredient(VegBiryani,BasmatiRice).
+mainIngredient(TomatoSoup,Tomato).
+mainIngredient(Chole,Chickpea).
+mainIngredient(Rajma,KidneyBean).
+mainIngredient(DalTadka,Lentil).
+mainIngredient(AlooGobi,Potato).
+mainIngredient(PalakPaneer,Paneer).

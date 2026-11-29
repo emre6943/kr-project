@@ -131,3 +131,13 @@ AnshulRao is modeled as a `VegetarianPerson` who likes eight Indian dishes:
 These dishes use `IndianCuisine` and have fixed ingredient lists plus closure axioms, so HermiT can infer that they are vegetarian. Standard ingredients include paneer, tomato, onion, ginger, garlic, cream, basmati rice, chickpeas, kidney beans, lentils, potato, cauliflower and spinach. The profile `SuggestionForAnshulRao` is limited to `VegetarianDish` and matches Indian cuisine, the directly liked dishes, or dishes containing one of the representative liked ingredients.
 
 The new ingredient and dish names raise the ontology beyond the original 116 classes. Run a fresh HermiT classification before relying on or reporting exact totals.
+
+## OWL metrics and beyond-ALC constructs
+
+- **Declared classes:** 139 (including all ingredient, dish, profile, and cuisine categories)
+- **Object properties:** 5
+- **Individuals:** 9
+- **Named complex/equivalent definitions:** 14
+- **Beyond-ALC constructs:** nominals, inverse properties, sub-properties, disjointness, and qualified minimum cardinality
+
+The `MultiIngredientVegetableDish` defined class uses `hasIngredient min 3 Vegetable`. It demonstrates qualified cardinality: three separate vegetable restrictions must be asserted for a dish to be classified as a member. Re-run HermiT after this addition and execute `MultiIngredientVegetableDish` in the DL Query tab.

@@ -344,6 +344,10 @@ Class: ItalianDish
 Class: IndianDish
     EquivalentTo: Dish and (hasCuisine value IndianCuisine)
 
+Class: MultiIngredientVegetableDish
+    Annotations: rdfs:comment "Dish containing at least three different vegetable classes. This qualified cardinality restriction is a construct beyond ALC."
+    EquivalentTo: Dish and (hasIngredient min 3 Vegetable)
+
 
 # ---------------------------------------------------------------------------
 # Dish families (primitive: what every member has, but no closure, because
