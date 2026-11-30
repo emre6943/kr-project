@@ -23,3 +23,4 @@ One row per use.
 | 2026-11-30 | Codex | Made the Nemo test runner portable across Windows, macOS and Linux. configurable paths|
 | 2026-11-30 | Codex | Aligned Datalog recipes and preferences with OWL, preserved Iskender uncertainty, fixed family/category recommendations and partial-recipe safety |
 | 2026-11-30 | Claude | Reviewed the OWL and Nemo knowledge bases with HermiT and Nemo; added a Spice category and vegetable disjointness, narrowed SuggestionForAnshulRao to main ingredients, removed shared-ingredient similarity from the Nemo rules, and recorded observed results in the docs |
+| 2026-11-30 | Claude | Made `hasCuisine` functional (fifth construct beyond ALC) and replaced the flat Datalog category facts with an `isA` hierarchy and a recursive `subsumedBy` rule; checked with HermiT and Nemo |

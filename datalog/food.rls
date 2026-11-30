@@ -244,28 +244,42 @@ ingredient(HummusWithVegetables,Vegetable).
 partialDish(TuscanChicken).
 partialDish(HummusWithVegetables).
 
-% Ingredient category facts
-meat(RedMeat).
-meat(Beef).
-meat(Chicken).
-meat(Lamb).
-meat(Pork).
-meat(LambIntestine).
-meat(Offal).
-meat(TurkeyMeat).
-seafood(Cod).
-seafood(Salmon).
-seafood(Tuna).
-seafood(Shrimp).
-dairy(Paneer).
-dairy(Cream).
-dairy(Cheese).
-dairy(Yogurt).
-dairy(Milk).
-dairy(Butter).
-egg(ChickenEgg).
-mushroom(ButtonMushroom).
-mushroom(Portobello).
+% Ingredient hierarchy, mirroring the OWL subclass axioms: isA(Sub,Super).
+isA(Beef,RedMeat).
+isA(Lamb,RedMeat).
+isA(Pork,RedMeat).
+isA(Chicken,Poultry).
+isA(TurkeyMeat,Poultry).
+isA(RedMeat,Meat).
+isA(Poultry,Meat).
+isA(Offal,Meat).
+isA(LambIntestine,Lamb).
+isA(LambIntestine,Offal).
+isA(Cod,Seafood).
+isA(Salmon,Seafood).
+isA(Tuna,Seafood).
+isA(Shrimp,Seafood).
+isA(Paneer,Dairy).
+isA(Cream,Dairy).
+isA(Cheese,Dairy).
+isA(Yogurt,Dairy).
+isA(Milk,Dairy).
+isA(Butter,Dairy).
+isA(ChickenEgg,Egg).
+isA(ButtonMushroom,Mushroom).
+isA(Portobello,Mushroom).
+isA(Shiitake,Mushroom).
+
+% Recursive rule: subsumedBy is the transitive closure of isA, so LambIntestine
+% reaches Meat through Lamb -> RedMeat -> Meat without a flat meat(...) fact.
+subsumedBy(?Sub,?Super) :- isA(?Sub,?Super).
+subsumedBy(?Sub,?Top) :- isA(?Sub,?Super), subsumedBy(?Super,?Top).
+
+meat(?Ingredient) :- subsumedBy(?Ingredient,Meat).
+seafood(?Ingredient) :- subsumedBy(?Ingredient,Seafood).
+dairy(?Ingredient) :- subsumedBy(?Ingredient,Dairy).
+egg(?Ingredient) :- subsumedBy(?Ingredient,Egg).
+mushroom(?Ingredient) :- subsumedBy(?Ingredient,Mushroom).
 
 % Cuisines
 cuisine(PaneerCurry,Indian).
@@ -383,6 +397,7 @@ suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameFamily(?LikedDish,?Dish
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameMainIngredient(?LikedDish,?Dish).
 
 % Useful output predicates.
+@output subsumedBy.
 @output vegetarianDish.
 @output veganDish.
 @output suggest.

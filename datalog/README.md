@@ -40,7 +40,8 @@ Files have no header. Each row is one fact; columns follow the order below.
 | `mainIngredient.csv` | dish, main ingredient |
 | `cuisine.csv` | dish, cuisine |
 | `family.csv` | family (e.g. Pizza), dish |
-| `meat.csv`, `seafood.csv`, `dairy.csv`, `egg.csv`, `mushroom.csv` | ingredient in that category |
+| `meat.csv`, `seafood.csv`, `dairy.csv`, `egg.csv`, `mushroom.csv` | ingredient in that category, derived from `isA` |
+| `subsumedBy.csv` | ingredient or category, every category above it (recursive closure of `isA`) |
 | `partialDish.csv` | dish with an incomplete recipe |
 | `dishContainsCategory.csv` | dish, ingredient category |
 | `vegetarianDish.csv`, `veganDish.csv` | dish classified under that diet |
@@ -64,3 +65,15 @@ For Iskender, `RedMeat` records the certain category; the choice of lamb or beef
 ```sh
 python datalog/evidence.py
 ```
+
+## Recursive rule
+
+Ingredient categories are not flat facts. `isA(Sub, Super)` mirrors the OWL subclass axioms
+(`LambIntestine` → `Lamb` → `RedMeat` → `Meat`), and the recursive rule
+
+```text
+subsumedBy(?Sub,?Top) :- isA(?Sub,?Super), subsumedBy(?Super,?Top).
+```
+
+computes its transitive closure. `meat`, `seafood`, `dairy`, `egg` and `mushroom` are derived
+from it, so Kokorec is classified as a meat dish without any `meat(LambIntestine)` fact.

@@ -99,6 +99,10 @@ def main():
 
     assert_contains("vegetarianDish.csv", [("PaneerCurry",), ("AlooGobi",)], "vegetarian dishes")
     assert_contains("veganDish.csv", [("Chole",), ("AlooGobi",)], "vegan dishes")
+    assert_contains("subsumedBy.csv", [("LambIntestine", "Meat"), ("Beef", "Meat"), ("RedMeat", "Meat")],
+                    "recursive ingredient hierarchy")
+    assert_contains("meat.csv", [("LambIntestine",), ("Chicken",)], "meat derived through the hierarchy")
+    assert_absent("vegetarianDish.csv", [("Kokorec",)], "Kokorec is meat via LambIntestine -> Lamb -> RedMeat -> Meat")
     assert_absent("veganDish.csv", [("PaneerCurry",), ("PalakPaneer",), ("Menemen",)], "vegan exclusions")
     assert_absent("vegetarianDish.csv", [("SpaghettiBolognese",), ("FishAndChips",), ("TuscanChicken",), ("HummusWithVegetables",)], "partial or non-vegetarian exclusions")
 

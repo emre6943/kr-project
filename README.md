@@ -15,6 +15,8 @@ and people's likes and diets (vegetarian, vegan), used to suggest dishes a perso
 | Path | What |
 |---|---|
 | [`ontology/food.omn`](ontology/food.omn) | the OWL ontology (Manchester syntax); design notes and what the reasoner infers in [`ontology/README.md`](ontology/README.md) |
+| [`datalog/food.rls`](datalog/food.rls) | the Datalog knowledge base for Nemo; how to run and test it in [`datalog/README.md`](datalog/README.md) |
+| [`report/`](report/) | report versions; [`1stSubmissionForPeerReview.pdf`](report/1stSubmissionForPeerReview.pdf) is the initial version submitted for peer review on 2026-11-20 |
 | [`competency-questions.md`](competency-questions.md) | competency questions, grouped by topic |
 | [`AI_USE.md`](AI_USE.md) | log of every GenAI use, for the report's disclosure |
 | [`assignment/`](assignment/) | the project spec and the course rules, copied from Canvas |

@@ -39,7 +39,8 @@ ObjectProperty: likes
     Range: Food
 
 ObjectProperty: hasCuisine
-    Annotations: rdfs:comment "Links a dish to the cuisine it comes from."
+    Annotations: rdfs:comment "Links a dish to the cuisine it comes from. Functional: a dish has at most one cuisine. With the cuisines declared different individuals, the reasoner concludes that no dish can be both Turkish and Italian."
+    Characteristics: Functional
     Domain: Dish
     Range: Cuisine
 

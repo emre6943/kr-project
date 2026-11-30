@@ -302,10 +302,12 @@ Constructs beyond ALC currently used or identified include:
 1. Nominals through `hasCuisine value IndianCuisine`.
 2. Inverse properties through `isIngredientOf`.
 3. Sub-properties through `hasMainIngredient ⊑ hasIngredient`.
-4. Disjoint classes.
-5. Qualified minimum cardinality through `hasIngredient min 3 Vegetable`.
+4. Qualified minimum cardinality through `hasIngredient min 3 Vegetable`.
+5. A functional property: `hasCuisine` (a dish has at most one cuisine).
 
-The exact count of constructs that graders accept should be checked against the lecture grading rubric and the syntax actually present in the ontology.
+Disjoint classes are also used, but ALC can already express them (C ⊓ D ⊑ ⊥), so they are not counted here.
+
+The functional property drives an inference over several axioms: `hasCuisine` is functional, the cuisines are different individuals, and `TurkishDish` and `ItalianDish` are defined through `hasCuisine value`. Together, HermiT concludes that `TurkishDish and ItalianDish` is unsatisfiable. Without the functional characteristic the class is satisfiable (checked by removing it).
 
 ## 10. People and likes
 

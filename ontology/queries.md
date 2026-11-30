@@ -72,6 +72,16 @@ For `Person and (likes some Pesto)`, select Instances: expect V only.
 For `Person and (likes some Spaghetti)`, select Instances: expect V only.
 These instance queries check the likes assertions, independently of suggestion profiles.
 
+## Functional property check
+
+```text
+TurkishDish and ItalianDish
+```
+
+Expected: unsatisfiable (equivalent to `owl:Nothing`). `hasCuisine` is functional and the
+cuisines are different individuals, so no dish can point to two of them. Observed with HermiT;
+removing `Characteristics: Functional` makes the class satisfiable again.
+
 ## Beyond-ALC cardinality check
 
 ```text
