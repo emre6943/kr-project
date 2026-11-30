@@ -131,7 +131,11 @@ Class: Grain
 Class: Legume
     SubClassOf: PlantIngredient
 
-DisjointClasses: Vegetable, Fruit, Grain, Legume
+Class: Spice
+    Annotations: rdfs:comment "Dried seeds, bark or ground blends used for flavour (cumin, cinnamon, garam masala). Plant-based, so a spice never blocks a vegan or vegetarian classification."
+    SubClassOf: PlantIngredient
+
+DisjointClasses: Vegetable, Fruit, Grain, Legume, Spice
 
 
 # Meat subcategories
@@ -178,23 +182,26 @@ Class: Ginger
     SubClassOf: Vegetable
 Class: Cauliflower
     SubClassOf: Vegetable
+
+# Distinct vegetables are disjoint. Without this, "some Onion and some Tomato and some
+# Garlic" could be one individual, and MultiIngredientVegetableDish (min 3 Vegetable)
+# would never be inferred.
+DisjointClasses: Eggplant, Tomato, Onion, Garlic, BellPepper, Potato, Spinach, Zucchini, Carrot, ChiliPepper, Lettuce, Parsley, Ginger, Cauliflower
 Class: Cumin
     Annotations: rdfs:comment "Common Indian cooking spice."
-    SubClassOf: Vegetable
+    SubClassOf: Spice
 Class: Coriander
-    Annotations: rdfs:comment "Coriander leaves or ground coriander used in Indian cooking."
-    SubClassOf: Vegetable
+    Annotations: rdfs:comment "Ground coriander seed used in Indian cooking."
+    SubClassOf: Spice
 Class: GaramMasala
     Annotations: rdfs:comment "A blend of ground Indian spices."
-    SubClassOf: Vegetable
+    SubClassOf: Spice
 Class: Cardamom
     Annotations: rdfs:comment "Common Indian cooking spice."
-    SubClassOf: Vegetable
+    SubClassOf: Spice
 Class: Cinnamon
     Annotations: rdfs:comment "Common Indian cooking spice."
-    SubClassOf: Vegetable
-
-DisjointClasses: Eggplant, Tomato, Onion, Garlic, BellPepper, Potato, Spinach, Zucchini, Carrot, ChiliPepper, Lettuce, Parsley, Ginger, Cauliflower, Cumin, Coriander, GaramMasala, Cardamom, Cinnamon
+    SubClassOf: Spice
 
 # Fruits
 Class: Apple
@@ -422,8 +429,7 @@ Class: AdanaKebab
         (hasIngredient some ChiliPepper),
         (hasIngredient some Onion),
         (hasIngredient some Lavash),
-        (hasIngredient some Tomato),
-        (hasIngredient only (Lamb or ChiliPepper or Onion or Lavash or Tomato))
+        (hasIngredient only (Lamb or ChiliPepper or Onion or Lavash))
 
 Class: Beyti
     Annotations: rdfs:label "Beyti"@tr
@@ -640,7 +646,7 @@ Class: Hamburger
     SubClassOf:
         Burger,
         (hasIngredient some BurgerBun),
-        (hasIngredient some Beef),
+        (hasMainIngredient some Beef),
         (hasIngredient some Onion),
         (hasIngredient some Tomato),
         (hasIngredient some Lettuce),
@@ -650,7 +656,7 @@ Class: Cheeseburger
     SubClassOf:
         Burger,
         (hasIngredient some BurgerBun),
-        (hasIngredient some Beef),
+        (hasMainIngredient some Beef),
         (hasIngredient some Cheese),
         (hasIngredient some Onion),
         (hasIngredient some Tomato),
@@ -896,5 +902,5 @@ Class: SuggestionForV
     EquivalentTo: Dish and (Pizza or Spaghetti or TuscanChicken or HummusWithVegetables or (hasIngredient some Pesto) or (hasCuisine value ItalianCuisine))
 
 Class: SuggestionForAnshulRao
-    Annotations: rdfs:comment "Profile of AnshulRao: vegetarian dishes that are Indian, contain a specifically liked dish ingredient, or belong to a liked Indian curry/biryani/soup family. The profile is kept consistent with the person's manually maintained likes."
-    EquivalentTo: VegetarianDish and ((hasCuisine value IndianCuisine) or (hasIngredient some (Paneer or BasmatiRice or Tomato or Chickpea or KidneyBean or Lentil or Potato or Spinach)) or PaneerCurry or VegBiryani or TomatoSoup or Chole or Rajma or DalTadka or AlooGobi or PalakPaneer)
+    Annotations: rdfs:comment "Profile of AnshulRao: vegetarian dishes that are Indian, or built around the main ingredient of a dish he likes (paneer, basmati rice, tomato, chickpea, kidney bean, lentil, potato). Main ingredients rather than any ingredient, so a shared onion or tomato garnish does not make a dish similar. Same OWL workaround as SuggestionForEmre."
+    EquivalentTo: VegetarianDish and ((hasCuisine value IndianCuisine) or (hasMainIngredient some (Paneer or BasmatiRice or Tomato or Chickpea or KidneyBean or Lentil or Potato)))

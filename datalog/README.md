@@ -52,7 +52,7 @@ Files have no header. Each row is one fact; columns follow the order below.
 | `vegetarianSuggestion.csv` | vegetarian person, recommended vegetarian dish |
 | `safeSuggestion.csv` | person, recommended dish with no known allergy or dislike conflict |
 | `vegetarianSafeSuggestion.csv` | vegetarian person, recommended vegetarian dish with no known conflict |
-| `sameCuisine.csv`, `sameFamily.csv`, `sameMainIngredient.csv`, `sharedIngredient.csv` | dish 1, dish 2 sharing the feature named in the filename |
+| `sameCuisine.csv`, `sameFamily.csv`, `sameMainIngredient.csv` | dish 1, dish 2 sharing the feature named in the filename |
 
 For example, `AnshulRao,AlooGobi` in `vegetarianSuggestion.csv` means that
 AlooGobi is a vegetarian recommendation for AnshulRao. Incomplete recipes are

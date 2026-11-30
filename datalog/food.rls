@@ -361,7 +361,6 @@ dishContainsCategory(?Dish,eggCategory) :- ingredient(?Dish,?Ingredient), egg(?I
 veganDish(?Dish) :- vegetarianDish(?Dish), ~dishContainsCategory(?Dish,dairyCategory), ~dishContainsCategory(?Dish,eggCategory).
 
 % Shared-ingredient, dish-family and main-ingredient similarity.
-sharedIngredient(?Dish1,?Dish2) :- ingredient(?Dish1,?Ingredient), ingredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
 sameFamily(?Dish1,?Dish2) :- family(?Family,?Dish1), family(?Family,?Dish2), ?Dish1 != ?Dish2.
 sameMainIngredient(?Dish1,?Dish2) :- mainIngredient(?Dish1,?Ingredient), mainIngredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
 
@@ -378,7 +377,8 @@ suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), sameCuisi
 vegetarianSuggestion(?Person,?Dish) :- vegetarianPerson(?Person), suggest(?Person,?Dish), vegetarianDish(?Dish).
 
 % Dish similarity recommendation rules.
-suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sharedIngredient(?LikedDish,?Dish), ?LikedDish != ?Dish.
+% Sharing an arbitrary ingredient is deliberately not similarity: almost every dish
+% shares onion or tomato with another, which made nearly every dish a suggestion.
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameFamily(?LikedDish,?Dish).
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameMainIngredient(?LikedDish,?Dish).
 
@@ -390,7 +390,6 @@ suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameMainIngredient(?LikedDi
 @output sameCuisine.
 @output family.
 @output mainIngredient.
-@output sharedIngredient.
 @output sameFamily.
 @output sameMainIngredient.
 @output allergyViolation.
@@ -427,6 +426,8 @@ mainIngredient(Karniyarik,Eggplant).
 mainIngredient(ImamBayildi,Eggplant).
 mainIngredient(MercimekCorbasi,Lentil).
 mainIngredient(Pilav,Rice).
+mainIngredient(Hamburger,Beef).
+mainIngredient(Cheeseburger,Beef).
 mainIngredient(Steak,Beef).
 mainIngredient(FishAndChips,Cod).
 mainIngredient(ChickpeaBurger,Chickpea).

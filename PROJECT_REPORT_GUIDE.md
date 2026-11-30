@@ -73,7 +73,7 @@ The project began with questions that the two knowledge bases should answer.
 - Which dishes are disliked or should be excluded?
 - Which dishes share a main ingredient?
 
-Allergy and dislike extensions were considered but are not required for the present minimum submission.
+Allergy and dislike filtering is implemented in the Nemo knowledge base (`safeSuggestion`, demonstrated with `TestPerson`); the OWL ontology does not model allergies.
 
 ## 4. OWL knowledge base
 
@@ -110,6 +110,7 @@ The plant category contains:
 - `Fruit`
 - `Grain`
 - `Legume`
+- `Spice` (cumin, coriander, garam masala, cardamom, cinnamon)
 
 The separate categories include:
 
@@ -280,7 +281,7 @@ The ontology includes:
 Dish and (hasIngredient min 3 Vegetable)
 ```
 
-This is a construct beyond ALC. It requires at least three distinct vegetable ingredients rather than only one or more. It should be executed in a live Protégé session, and the actual result should replace expectation-only documentation in the report preparation checklist.
+This is a construct beyond ALC. It requires at least three distinct vegetable ingredients rather than only one or more. It only classifies dishes because the concrete vegetables are declared pairwise disjoint: without that, three `some` restrictions could be met by one individual. HermiT classifies 16 dishes under it (see `ontology/queries.md`).
 
 ## 9. Beyond-ALC expressivity
 
@@ -430,25 +431,18 @@ The `SuggestionForAnshulRao` equivalent class is:
 VegetarianDish and
 (
   hasCuisine value IndianCuisine
-  or hasIngredient some Paneer or BasmatiRice or Tomato or Chickpea
-     or KidneyBean or Lentil or Potato or Spinach
-  or PaneerCurry
-  or VegBiryani
-  or TomatoSoup
-  or Chole
-  or Rajma
-  or DalTadka
-  or AlooGobi
-  or PalakPaneer
+  or hasMainIngredient some (Paneer or BasmatiRice or Tomato or Chickpea
+                              or KidneyBean or Lentil or Potato)
 )
 ```
 
 This profile combines:
 
 - a vegetarian diet restriction;
-- Indian cuisine;
-- direct liked dishes;
-- representative liked ingredients.
+- Indian cuisine, which covers all eight liked dishes;
+- the main ingredients of the liked dishes. Main ingredients rather than any ingredient, so a shared onion or tomato does not make two dishes similar.
+
+HermiT returns ten dishes: the eight liked Indian dishes plus ChickpeaBurger and MercimekCorbasi. Nemo's general rules return the same ten.
 
 The OWL workaround is explicitly not general. Every new person needs a separate defined profile class. It does not let an OWL property directly transform a person's likes into dish suggestions.
 
@@ -884,7 +878,7 @@ A final project can discuss limitations such as:
 
 - no taste model;
 - no probabilistic preference ranking;
-- no allergies unless modeled explicitly;
+- no allergies in the OWL ontology (only the Nemo knowledge base models them);
 - no numerical nutrition analysis;
 - no real-world recipe validation;
 - no treatment of culinary variation;

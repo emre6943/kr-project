@@ -22,3 +22,4 @@ One row per use.
 | 2026-11-29 | GitHub Copilot | Added Nemo allergy/dislike safety predicates and JSON evidence generation for reproducible report results |
 | 2026-11-30 | Codex | Made the Nemo test runner portable across Windows, macOS and Linux. configurable paths|
 | 2026-11-30 | Codex | Aligned Datalog recipes and preferences with OWL, preserved Iskender uncertainty, fixed family/category recommendations and partial-recipe safety |
+| 2026-11-30 | Claude | Reviewed the OWL and Nemo knowledge bases with HermiT and Nemo; added a Spice category and vegetable disjointness, narrowed SuggestionForAnshulRao to main ingredients, removed shared-ingredient similarity from the Nemo rules, and recorded observed results in the docs |

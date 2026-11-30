@@ -38,12 +38,21 @@ is not proof that it is non-vegan or non-vegetarian.
 
 ## AnshulRao Indian preference checks
 
-| DL Query | Expected concrete dish subclasses (complete set) |
+Observed with HermiT (ROBOT 1.9.8, `--include-indirect true`):
+
+| DL Query (Subclasses) | Concrete dishes returned |
 |---|---|
-| `SuggestionForAnshulRao` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, PalakPaneer, plus any other closed vegetarian dish assigned to IndianCuisine or containing one of the profiled ingredients |
-| `Dish and (hasCuisine value IndianCuisine)` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, PalakPaneer |
-| `VeganDish` | The eight dishes only if every ingredient is in PlantIngredient or Mushroom; paneer, yogurt and cream are dairy, so dairy-containing dishes are not vegan. |
-| `VegetarianDish` | PaneerCurry, VegBiryani, TomatoSoup, Chole, Rajma, DalTadka, AlooGobi, and PalakPaneer are expected under the closure axioms. |
+| `SuggestionForAnshulRao` | AlooGobi, ChickpeaBurger, Chole, DalTadka, MercimekCorbasi, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
+| `IndianDish` | AlooGobi, Chole, DalTadka, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
+| `VeganDish` | AlooGobi, ChickpeaBurger, Chole, DalTadka, ImamBayildi, PatatesliBorek, PatatesliGozleme, Rajma |
+| `VegetarianDish` | all eight Indian dishes, plus 17 other closed vegetarian dishes (25 in total) |
+
+ChickpeaBurger and MercimekCorbasi are suggested because their main ingredient (chickpea,
+lentil) is the main ingredient of a dish AnshulRao likes (Chole, DalTadka). Nemo's
+`vegetarianSuggestion(AnshulRao, ?Dish)` returns the same ten dishes.
+
+Of the Indian dishes, PaneerCurry, PalakPaneer, TomatoSoup (paneer or cream) and VegBiryani
+(yogurt) are vegetarian but not vegan.
 
 For likes instance checks:
 
@@ -56,7 +65,6 @@ For likes instance checks:
 - `Person and (likes some AlooGobi)` should return `AnshulRao` only.
 - `Person and (likes some PalakPaneer)` should return `AnshulRao` only.
 
-Run HermiT before relying on these results. Closed recipes with dairy are vegetarian but not vegan.
 
 ## Liked foods
 
@@ -66,27 +74,21 @@ These instance queries check the likes assertions, independently of suggestion p
 
 ## Beyond-ALC cardinality check
 
-Run this DL query with `Subclasses` selected:
-
 ```text
 MultiIngredientVegetableDish
 ```
 
-A concrete dish is expected only if at least three distinct vegetable fillers are entailed.
-The concrete vegetable classes are now pairwise disjoint, so restrictions to three different such classes establish distinctness. For example, ImamBayildi requires Onion, Tomato and Garlic (as well as Eggplant).
-Record the actual returned dishes after HermiT classification.
+With `Subclasses` selected, HermiT returns AlooGobi, Cheeseburger, ChickpeaBurger, Chole,
+DalTadka, Hamburger, ImamBayildi, Karniyarik, Menemen, PalakPaneer, PaneerCurry,
+PatatesliGozleme, Rajma, SpaghettiBolognese, TomatoSoup and VegBiryani.
+
+This only works because the concrete vegetables are declared pairwise disjoint: without that,
+`some Onion`, `some Tomato` and `some Garlic` could be satisfied by one individual, and the
+class stays empty. Spices are a separate `Spice` category, so they do not count.
 
 ## Live verification status
 
-The following values must be copied from the live Protégé/HermiT session:
-
-- Consistency status
-- Unsatisfiable named classes
-- HermiT reasoning/classification time
-- Actual `SuggestionForAnshulRao` subclasses
-- Actual `VegetarianDish` subclasses
-- Actual `VeganDish` subclasses
-- Actual `IndianDish` subclasses
-- Actual `MultiIngredientVegetableDish` subclasses
-
-This file contains expected results, not a substitute for screenshots or the live reasoner. Capture the Protégé screenshots and replace expectation-only notes with observed results before submission.
+Checked from the command line with HermiT via ROBOT: the ontology is consistent, has no
+unsatisfiable named classes and is in OWL 2 DL (141 classes, 428 logical axioms). The class
+lists above are from that run. Protégé screenshots and the reasoning time are still to be
+captured for the report.

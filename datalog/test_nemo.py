@@ -158,6 +158,8 @@ dislikes(DislikeTest,Cheese).
         assert ("MeatTest", "Iskender") in suggestions
         assert ("MeatTest", "Steak") in suggestions
         assert ("MeatTest", "Chole") not in suggestions
+        # A shared garnish (onion, tomato) alone is not similarity.
+        assert ("FamilyTest", "Menemen") not in suggestions
         assert ("MushroomTest", "MushroomPizza") in suggestions
         safe = exported("safeSuggestion.csv")
         assert ("AllergyTest", "PaneerCurry") in suggestions
