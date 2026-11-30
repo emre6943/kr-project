@@ -194,6 +194,8 @@ Class: Cinnamon
     Annotations: rdfs:comment "Common Indian cooking spice."
     SubClassOf: Vegetable
 
+DisjointClasses: Eggplant, Tomato, Onion, Garlic, BellPepper, Potato, Spinach, Zucchini, Carrot, ChiliPepper, Lettuce, Parsley, Ginger, Cauliflower, Cumin, Coriander, GaramMasala, Cardamom, Cinnamon
+
 # Fruits
 Class: Apple
     SubClassOf: Fruit

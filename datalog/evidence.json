@@ -146,6 +146,10 @@
     ],
     [
       "AnshulRao",
+      "MushroomPizza"
+    ],
+    [
+      "AnshulRao",
       "MushroomRisotto"
     ],
     [
@@ -260,10 +264,6 @@
     ],
     [
       "AnshulRao",
-      "HummusWithVegetables"
-    ],
-    [
-      "AnshulRao",
       "ImamBayildi"
     ],
     [
@@ -305,6 +305,10 @@
     [
       "AnshulRao",
       "MercimekCorbasi"
+    ],
+    [
+      "AnshulRao",
+      "MushroomPizza"
     ],
     [
       "AnshulRao",
@@ -364,6 +368,10 @@
     ],
     [
       "Emre",
+      "ChickpeaBurger"
+    ],
+    [
+      "Emre",
       "Chole"
     ],
     [
@@ -417,6 +425,10 @@
     [
       "Emre",
       "MercimekCorbasi"
+    ],
+    [
+      "Emre",
+      "MushroomPizza"
     ],
     [
       "Emre",
@@ -532,6 +544,10 @@
     ],
     [
       "TestPerson",
+      "ChickpeaBurger"
+    ],
+    [
+      "TestPerson",
       "Chole"
     ],
     [
@@ -608,10 +624,6 @@
     ],
     [
       "V",
-      "HummusWithVegetables"
-    ],
-    [
-      "V",
       "MargheritaPizza"
     ],
     [
@@ -620,15 +632,7 @@
     ],
     [
       "V",
-      "MushroomRisotto"
-    ],
-    [
-      "V",
       "SpaghettiBolognese"
-    ],
-    [
-      "V",
-      "TuscanChicken"
     ]
   ],
   "family_relations": [
@@ -645,6 +649,26 @@
       "Tandir"
     ],
     [
+      "AlooGobi",
+      "Chole"
+    ],
+    [
+      "AlooGobi",
+      "DalTadka"
+    ],
+    [
+      "AlooGobi",
+      "PalakPaneer"
+    ],
+    [
+      "AlooGobi",
+      "PaneerCurry"
+    ],
+    [
+      "AlooGobi",
+      "Rajma"
+    ],
+    [
       "Beyti",
       "AdanaKebab"
     ],
@@ -673,44 +697,24 @@
       "Hamburger"
     ],
     [
-      "Hamburger",
-      "Cheeseburger"
+      "Chole",
+      "AlooGobi"
     ],
     [
-      "Hamburger",
-      "ChickpeaBurger"
+      "Chole",
+      "DalTadka"
     ],
     [
-      "Iskender",
-      "AdanaKebab"
+      "Chole",
+      "PalakPaneer"
     ],
     [
-      "Iskender",
-      "Beyti"
+      "Chole",
+      "PaneerCurry"
     ],
     [
-      "Iskender",
-      "Tandir"
-    ],
-    [
-      "IspanakliBorek",
-      "KiymaliBorek"
-    ],
-    [
-      "IspanakliBorek",
-      "PatatesliBorek"
-    ],
-    [
-      "IspanakliBorek",
-      "PeynirliBorek"
-    ],
-    [
-      "IspanakliBorek",
-      "SigaraBoregi"
-    ],
-    [
-      "IspanakliBorek",
-      "SuBoregi"
+      "Chole",
+      "Rajma"
     ]
   ]
 }

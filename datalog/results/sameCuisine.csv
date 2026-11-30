@@ -45,10 +45,8 @@ Beyti,SuBoregi
 Beyti,Tandir
 Cheeseburger,ChickpeaBurger
 Cheeseburger,Hamburger
-Cheeseburger,Steak
 ChickpeaBurger,Cheeseburger
 ChickpeaBurger,Hamburger
-ChickpeaBurger,Steak
 Chole,AlooGobi
 Chole,DalTadka
 Chole,PalakPaneer
@@ -65,7 +63,6 @@ DalTadka,TomatoSoup
 DalTadka,VegBiryani
 Hamburger,Cheeseburger
 Hamburger,ChickpeaBurger
-Hamburger,Steak
 ImamBayildi,AdanaKebab
 ImamBayildi,Beyti
 ImamBayildi,Iskender
@@ -221,7 +218,6 @@ Kokorec,Tandir
 MargheritaPizza,MushroomPizza
 MargheritaPizza,MushroomRisotto
 MargheritaPizza,SpaghettiBolognese
-MargheritaPizza,TuscanChicken
 Menemen,AdanaKebab
 Menemen,Beyti
 Menemen,ImamBayildi
@@ -263,11 +259,9 @@ MercimekCorbasi,Tandir
 MushroomPizza,MargheritaPizza
 MushroomPizza,MushroomRisotto
 MushroomPizza,SpaghettiBolognese
-MushroomPizza,TuscanChicken
 MushroomRisotto,MargheritaPizza
 MushroomRisotto,MushroomPizza
 MushroomRisotto,SpaghettiBolognese
-MushroomRisotto,TuscanChicken
 PalakPaneer,AlooGobi
 PalakPaneer,Chole
 PalakPaneer,DalTadka
@@ -406,10 +400,6 @@ SigaraBoregi,Tandir
 SpaghettiBolognese,MargheritaPizza
 SpaghettiBolognese,MushroomPizza
 SpaghettiBolognese,MushroomRisotto
-SpaghettiBolognese,TuscanChicken
-Steak,Cheeseburger
-Steak,ChickpeaBurger
-Steak,Hamburger
 SuBoregi,AdanaKebab
 SuBoregi,Beyti
 SuBoregi,ImamBayildi
@@ -455,10 +445,6 @@ TomatoSoup,PalakPaneer
 TomatoSoup,PaneerCurry
 TomatoSoup,Rajma
 TomatoSoup,VegBiryani
-TuscanChicken,MargheritaPizza
-TuscanChicken,MushroomPizza
-TuscanChicken,MushroomRisotto
-TuscanChicken,SpaghettiBolognese
 VegBiryani,AlooGobi
 VegBiryani,Chole
 VegBiryani,DalTadka

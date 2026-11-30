@@ -56,7 +56,8 @@ Files have no header. Each row is one fact; columns follow the order below.
 
 For example, `AnshulRao,AlooGobi` in `vegetarianSuggestion.csv` means that
 AlooGobi is a vegetarian recommendation for AnshulRao. Incomplete recipes are
-excluded from vegetarian and vegan classification.
+excluded from vegetarian/vegan classification and from safe recommendations.
+For Iskender, `RedMeat` records the certain category; the choice of lamb or beef is unknown.
 
 `evidence.py` creates `evidence.json`, a summary of selected CSV results:
 

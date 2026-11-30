@@ -24,6 +24,9 @@ Cheeseburger,Onion
 Cheeseburger,Tomato
 ChickpeaBurger,BurgerBun
 ChickpeaBurger,Chickpea
+ChickpeaBurger,Lettuce
+ChickpeaBurger,Onion
+ChickpeaBurger,Tomato
 Chole,Chickpea
 Chole,Coriander
 Chole,Cumin
@@ -49,12 +52,12 @@ Hamburger,Tomato
 HummusWithVegetables,Chickpea
 HummusWithVegetables,Vegetable
 ImamBayildi,Eggplant
+ImamBayildi,Garlic
 ImamBayildi,Onion
 ImamBayildi,Tomato
-Iskender,Beef
 Iskender,Butter
-Iskender,Lamb
 Iskender,Pide
+Iskender,RedMeat
 Iskender,Tomato
 Iskender,Yogurt
 IspanakliBorek,Cheese
@@ -93,9 +96,10 @@ MercimekCorbasi,Butter
 MercimekCorbasi,Carrot
 MercimekCorbasi,Lentil
 MercimekCorbasi,Onion
+MushroomPizza,ButtonMushroom
 MushroomPizza,Cheese
-MushroomPizza,Mushroom
 MushroomPizza,PizzaDough
+MushroomPizza,Tomato
 MushroomRisotto,Butter
 MushroomRisotto,Cheese
 MushroomRisotto,Onion
@@ -144,6 +148,8 @@ SigaraBoregi,Cheese
 SigaraBoregi,Parsley
 SigaraBoregi,Yufka
 SpaghettiBolognese,Beef
+SpaghettiBolognese,Garlic
+SpaghettiBolognese,Onion
 SpaghettiBolognese,Pasta
 SpaghettiBolognese,Tomato
 Steak,Beef

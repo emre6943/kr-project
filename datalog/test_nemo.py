@@ -7,6 +7,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES = ROOT / "datalog/food.rls"
@@ -55,7 +56,7 @@ def csv_values(filename):
     path = RESULTS / filename
     values = set()
     if not path.exists():
-        return values
+        raise AssertionError(f"Missing Nemo export: {path}")
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.reader(handle):
             values.add(tuple(row))
@@ -114,6 +115,55 @@ def main():
 
     assert_contains("allergyViolation.csv", [("TestPerson", "TomatoSoup")], "allergy violation")
     assert_absent("safeSuggestion.csv", [("TestPerson", "TomatoSoup")], "unsafe allergy suggestion")
+
+    assert_contains("ingredient.csv", [
+        ("ChickpeaBurger", "Tomato"), ("ChickpeaBurger", "Onion"),
+        ("ChickpeaBurger", "Lettuce"), ("ImamBayildi", "Garlic"),
+        ("MushroomPizza", "ButtonMushroom"), ("MushroomPizza", "Tomato"),
+        ("SpaghettiBolognese", "Onion"), ("SpaghettiBolognese", "Garlic"),
+        ("Iskender", "RedMeat"),
+    ], "recipes aligned with OWL")
+    assert_absent("ingredient.csv", [("Iskender", "Lamb"), ("Iskender", "Beef")],
+                  "uncertain meat must not become two definite ingredients")
+    assert_absent("sameMainIngredient.csv", [("Iskender", "Beyti")], "uncertain main ingredient")
+    assert_contains("mainIngredient.csv", [("FishAndChips", "Cod")], "fish main ingredient")
+    for filename in ("safeSuggestion.csv", "vegetarianSafeSuggestion.csv"):
+        partial = {row[0] for row in csv_values("partialDish.csv")}
+        assert not any(dish in partial for _, dish in csv_values(filename)), filename
+    for _, dish in csv_values("vegetarianSuggestion.csv"):
+        assert (dish,) in csv_values("vegetarianDish.csv"), dish
+
+    # Isolated people prevent unrelated recommendation rules from masking failures.
+    with tempfile.TemporaryDirectory(prefix="food-nemo-") as directory:
+        fixture = pathlib.Path(directory) / "food.rls"
+        output = pathlib.Path(directory) / "results"
+        fixture.write_text(RULES.read_text(encoding="utf-8") + """
+likes(FamilyTest,Pizza).
+likes(MeatTest,Meat).
+likes(MushroomTest,Mushroom).
+likes(AllergyTest,PaneerCurry).
+allergicTo(AllergyTest,Dairy).
+likes(DislikeTest,MargheritaPizza).
+dislikes(DislikeTest,Cheese).
+""", encoding="utf-8")
+        subprocess.run([nemo, str(fixture), "--export", "idb", "--export-dir", str(output),
+                        "--overwrite-results", "--report", "short"],
+                       check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        def exported(name):
+            with (output / name).open(newline="", encoding="utf-8") as handle:
+                return set(map(tuple, csv.reader(handle)))
+        suggestions = exported("suggest.csv")
+        assert {dish for person, dish in suggestions if person == "FamilyTest"} == {
+            "MargheritaPizza", "MushroomPizza"}
+        assert ("MeatTest", "Iskender") in suggestions
+        assert ("MeatTest", "Steak") in suggestions
+        assert ("MeatTest", "Chole") not in suggestions
+        assert ("MushroomTest", "MushroomPizza") in suggestions
+        safe = exported("safeSuggestion.csv")
+        assert ("AllergyTest", "PaneerCurry") in suggestions
+        assert ("AllergyTest", "PaneerCurry") not in safe
+        assert ("DislikeTest", "MargheritaPizza") in suggestions
+        assert ("DislikeTest", "MargheritaPizza") not in safe
 
     print("PASS: Nemo Datalog tests completed")
 

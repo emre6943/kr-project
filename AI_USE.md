@@ -21,3 +21,4 @@ One row per use.
 | 2026-11-29 | GitHub Copilot | Expanded the Nemo knowledge base to more OWL dishes, added dish-family/shared-ingredient/main-ingredient rules, partial-dish handling and an automated pass/fail test script |
 | 2026-11-29 | GitHub Copilot | Added Nemo allergy/dislike safety predicates and JSON evidence generation for reproducible report results |
 | 2026-11-30 | Codex | Made the Nemo test runner portable across Windows, macOS and Linux. configurable paths|
+| 2026-11-30 | Codex | Aligned Datalog recipes and preferences with OWL, preserved Iskender uncertainty, fixed family/category recommendations and partial-recipe safety |

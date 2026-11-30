@@ -19,6 +19,7 @@ AnshulRao,Kokorec
 AnshulRao,MargheritaPizza
 AnshulRao,Menemen
 AnshulRao,MercimekCorbasi
+AnshulRao,MushroomPizza
 AnshulRao,MushroomRisotto
 AnshulRao,PalakPaneer
 AnshulRao,PaneerCurry
@@ -33,6 +34,7 @@ Emre,AdanaKebab
 Emre,AlooGobi
 Emre,Beyti
 Emre,Cheeseburger
+Emre,ChickpeaBurger
 Emre,Chole
 Emre,DalTadka
 Emre,Hamburger
@@ -47,6 +49,7 @@ Emre,Kokorec
 Emre,MargheritaPizza
 Emre,Menemen
 Emre,MercimekCorbasi
+Emre,MushroomPizza
 Emre,MushroomRisotto
 Emre,Omelette
 Emre,PalakPaneer
@@ -63,6 +66,7 @@ Emre,Steak
 Emre,SuBoregi
 Emre,Tandir
 Emre,TomatoSoup
+Emre,TuscanChicken
 Emre,VegBiryani
 Saketh,AlooGobi
 Saketh,FishAndChips
@@ -76,6 +80,7 @@ TestPerson,AdanaKebab
 TestPerson,AlooGobi
 TestPerson,Beyti
 TestPerson,Cheeseburger
+TestPerson,ChickpeaBurger
 TestPerson,Chole
 TestPerson,DalTadka
 TestPerson,Hamburger
@@ -89,6 +94,7 @@ TestPerson,Kokorec
 TestPerson,MargheritaPizza
 TestPerson,Menemen
 TestPerson,MercimekCorbasi
+TestPerson,MushroomPizza
 TestPerson,MushroomRisotto
 TestPerson,PalakPaneer
 TestPerson,PaneerCurry
@@ -104,6 +110,5 @@ V,Chole
 V,HummusWithVegetables
 V,MargheritaPizza
 V,MushroomPizza
-V,MushroomRisotto
 V,SpaghettiBolognese
 V,TuscanChicken

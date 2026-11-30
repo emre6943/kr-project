@@ -111,20 +111,27 @@ ingredient(PalakPaneer,GaramMasala).
 ingredient(MargheritaPizza,Tomato).
 ingredient(MargheritaPizza,Cheese).
 ingredient(MargheritaPizza,PizzaDough).
-ingredient(MushroomPizza,Mushroom).
+ingredient(MushroomPizza,ButtonMushroom).
+ingredient(MushroomPizza,Tomato).
 ingredient(MushroomPizza,Cheese).
 ingredient(MushroomPizza,PizzaDough).
 ingredient(SpaghettiBolognese,Pasta).
 ingredient(SpaghettiBolognese,Beef).
 ingredient(SpaghettiBolognese,Tomato).
+ingredient(SpaghettiBolognese,Onion).
+ingredient(SpaghettiBolognese,Garlic).
 ingredient(FishAndChips,Cod).
 ingredient(FishAndChips,Potato).
 ingredient(FishAndChips,Wheat).
 ingredient(ImamBayildi,Eggplant).
 ingredient(ImamBayildi,Tomato).
 ingredient(ImamBayildi,Onion).
+ingredient(ImamBayildi,Garlic).
 ingredient(ChickpeaBurger,Chickpea).
 ingredient(ChickpeaBurger,BurgerBun).
+ingredient(ChickpeaBurger,Onion).
+ingredient(ChickpeaBurger,Tomato).
+ingredient(ChickpeaBurger,Lettuce).
 ingredient(AdanaKebab,Lamb).
 ingredient(AdanaKebab,ChiliPepper).
 ingredient(AdanaKebab,Onion).
@@ -138,8 +145,8 @@ ingredient(Beyti,Tomato).
 ingredient(Beyti,Yogurt).
 ingredient(Beyti,Butter).
 
-ingredient(Iskender,Lamb).
-ingredient(Iskender,Beef).
+% OWL requires Lamb OR Beef: only their common category is certain here.
+ingredient(Iskender,RedMeat).
 ingredient(Iskender,Pide).
 ingredient(Iskender,Tomato).
 ingredient(Iskender,Yogurt).
@@ -238,6 +245,7 @@ partialDish(TuscanChicken).
 partialDish(HummusWithVegetables).
 
 % Ingredient category facts
+meat(RedMeat).
 meat(Beef).
 meat(Chicken).
 meat(Lamb).
@@ -295,17 +303,15 @@ cuisine(Pilav,Turkish).
 cuisine(Hamburger,American).
 cuisine(Cheeseburger,American).
 cuisine(ChickpeaBurger,American).
-cuisine(Steak,American).
 cuisine(MushroomRisotto,Italian).
-cuisine(Omelette,French).
-cuisine(TuscanChicken,Italian).
-cuisine(HummusWithVegetables,MiddleEastern).
 
 % People and likes
 vegetarianPerson(Saketh).
 vegetarianPerson(AnshulRao).
 
 likes(Emre,Eggplant).
+likes(Emre,Meat).
+likes(Emre,Beyti).
 likes(Emre,Iskender).
 likes(Emre,Burger).
 likes(Saketh,Potato).
@@ -330,12 +336,18 @@ likes(TestPerson,TomatoSoup).
 allergicTo(TestPerson,Cream).
 dislikes(TestPerson,Cheese).
 
+% Category membership is also usable for likes and allergy checks.
 containsIngredient(?Dish,?Ingredient) :- ingredient(?Dish,?Ingredient).
+containsIngredient(?Dish,Meat) :- ingredient(?Dish,?Ingredient), meat(?Ingredient).
+containsIngredient(?Dish,Seafood) :- ingredient(?Dish,?Ingredient), seafood(?Ingredient).
+containsIngredient(?Dish,Dairy) :- ingredient(?Dish,?Ingredient), dairy(?Ingredient).
+containsIngredient(?Dish,Egg) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
+containsIngredient(?Dish,Mushroom) :- ingredient(?Dish,?Ingredient), mushroom(?Ingredient).
 allergyViolation(?Person,?Dish) :- allergicTo(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
 dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
 
-safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
-vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~partialDish(?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~partialDish(?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
 
 % Vegetarian dishes: a dish is vegetarian if it contains neither meat nor seafood.
 vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~dishContainsCategory(?Dish,meatCategory), ~dishContainsCategory(?Dish,seafoodCategory).
@@ -355,14 +367,14 @@ sameMainIngredient(?Dish1,?Dish2) :- mainIngredient(?Dish1,?Ingredient), mainIng
 
 % Direct and ingredient-based suggestions.
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), Dish(?Dish), ?LikedDish = ?Dish.
-suggest(?Person,?Dish) :- likes(?Person,?LikedFood), Dish(?LikedFood), Dish(?Dish), ingredient(?Dish,?LikedFood).
-suggest(?Person,?Dish) :- likes(?Person,?LikedIngredient), ingredient(?Dish,?LikedIngredient), Dish(?Dish).
+suggest(?Person,?Dish) :- likes(?Person,?LikedIngredient), containsIngredient(?Dish,?LikedIngredient), Dish(?Dish).
+suggest(?Person,?Dish) :- likes(?Person,?Family), family(?Family,?Dish), Dish(?Dish).
 
 % Cuisines provide a general similarity rule for liked dishes.
 sameCuisine(?Dish1,?Dish2) :- cuisine(?Dish1,?Cuisine), cuisine(?Dish2,?Cuisine), ?Dish1 != ?Dish2.
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), sameCuisine(?LikedDish,?Dish).
 
-% Vegetarian people receive only vegetarian dishes.
+% Use vegetarianSuggestion to filter general suggestions by the stated diet.
 vegetarianSuggestion(?Person,?Dish) :- vegetarianPerson(?Person), suggest(?Person,?Dish), vegetarianDish(?Dish).
 
 % Dish similarity recommendation rules.
@@ -410,15 +422,13 @@ family(Spaghetti,SpaghettiBolognese).
 
 mainIngredient(AdanaKebab,Lamb).
 mainIngredient(Beyti,Lamb).
-mainIngredient(Iskender,Lamb).
 mainIngredient(Tandir,Lamb).
 mainIngredient(Karniyarik,Eggplant).
 mainIngredient(ImamBayildi,Eggplant).
 mainIngredient(MercimekCorbasi,Lentil).
 mainIngredient(Pilav,Rice).
-mainIngredient(Cheeseburger,Beef).
-mainIngredient(Hamburger,Beef).
 mainIngredient(Steak,Beef).
+mainIngredient(FishAndChips,Cod).
 mainIngredient(ChickpeaBurger,Chickpea).
 mainIngredient(PaneerCurry,Paneer).
 mainIngredient(VegBiryani,BasmatiRice).
@@ -428,3 +438,10 @@ mainIngredient(Rajma,KidneyBean).
 mainIngredient(DalTadka,Lentil).
 mainIngredient(AlooGobi,Potato).
 mainIngredient(PalakPaneer,Paneer).
+
+family(IndianCurry,PaneerCurry).
+family(IndianCurry,Chole).
+family(IndianCurry,Rajma).
+family(IndianCurry,DalTadka).
+family(IndianCurry,AlooGobi).
+family(IndianCurry,PalakPaneer).

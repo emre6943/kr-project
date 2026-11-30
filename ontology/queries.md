@@ -13,7 +13,7 @@ with HermiT. This is a manual checklist, not an automated test suite.
 | DL Query | Expected concrete dish subclasses (complete set) |
 |---|---|
 | `SuggestionForV` | MargheritaPizza, MushroomPizza, SpaghettiBolognese, MushroomRisotto, TuscanChicken, HummusWithVegetables |
-| `SuggestionForSaketh` | PatatesliBorek, PatatesliGozleme, IspanakliBorek, IspanakliGozleme |
+| `SuggestionForSaketh` | PatatesliBorek, PatatesliGozleme, IspanakliBorek, IspanakliGozleme, AlooGobi, PalakPaneer, VegBiryani |
 | `SuggestionForEmre` | AdanaKebab, Beyti, Cheeseburger, Hamburger, Iskender, Karniyarik, KiymaliBorek, KiymaliGozleme, Kokorec, SpaghettiBolognese, Steak, Tandir, TuscanChicken, ImamBayildi, ChickpeaBurger |
 
 The V query should additionally return the named categories Pizza, Spaghetti and
@@ -25,7 +25,7 @@ FishAndChips must not be inferred as a suggestion for Saketh.
 
 | DL Query | Expected concrete dish subclasses (complete set) |
 |---|---|
-| `VeganDish` | ChickpeaBurger, ImamBayildi, PatatesliBorek, PatatesliGozleme |
+| `VeganDish` | ChickpeaBurger, ImamBayildi, PatatesliBorek, PatatesliGozleme, Chole, Rajma, DalTadka, AlooGobi |
 | `Spaghetti` | SpaghettiBolognese |
 | `Dish and (hasIngredient some Chicken)` | TuscanChicken |
 | `Dish and (hasIngredient some Pesto)` | None |
@@ -72,7 +72,8 @@ Run this DL query with `Subclasses` selected:
 MultiIngredientVegetableDish
 ```
 
-A concrete dish is expected only if at least three separate asserted `hasIngredient` values are members of `Vegetable`.
+A concrete dish is expected only if at least three distinct vegetable fillers are entailed.
+The concrete vegetable classes are now pairwise disjoint, so restrictions to three different such classes establish distinctness. For example, ImamBayildi requires Onion, Tomato and Garlic (as well as Eggplant).
 Record the actual returned dishes after HermiT classification.
 
 ## Live verification status
