@@ -35,6 +35,7 @@ Dish(Karniyarik).
 Dish(Menemen).
 Dish(MercimekCorbasi).
 Dish(Pilav).
+Dish(Baklava).
 Dish(Hamburger).
 Dish(Cheeseburger).
 Dish(Steak).
@@ -214,6 +215,9 @@ ingredient(MercimekCorbasi,Carrot).
 ingredient(MercimekCorbasi,Butter).
 ingredient(Pilav,Rice).
 ingredient(Pilav,Butter).
+ingredient(Baklava,Pistachio).
+ingredient(Baklava,Yufka).
+ingredient(Baklava,Butter).
 
 ingredient(Hamburger,BurgerBun).
 ingredient(Hamburger,Beef).
@@ -267,6 +271,8 @@ isA(Milk,Dairy).
 isA(Butter,Dairy).
 isA(ChickenEgg,Egg).
 isA(ButtonMushroom,Mushroom).
+isA(Pistachio,Nut).
+isA(Walnut,Nut).
 isA(Portobello,Mushroom).
 isA(Shiitake,Mushroom).
 
@@ -280,6 +286,7 @@ seafood(?Ingredient) :- subsumedBy(?Ingredient,Seafood).
 dairy(?Ingredient) :- subsumedBy(?Ingredient,Dairy).
 egg(?Ingredient) :- subsumedBy(?Ingredient,Egg).
 mushroom(?Ingredient) :- subsumedBy(?Ingredient,Mushroom).
+nut(?Ingredient) :- subsumedBy(?Ingredient,Nut).
 
 % Cuisines
 cuisine(PaneerCurry,Indian).
@@ -314,6 +321,7 @@ cuisine(ImamBayildi,Turkish).
 cuisine(Menemen,Turkish).
 cuisine(MercimekCorbasi,Turkish).
 cuisine(Pilav,Turkish).
+cuisine(Baklava,Turkish).
 cuisine(Hamburger,American).
 cuisine(Cheeseburger,American).
 cuisine(ChickpeaBurger,American).
@@ -357,6 +365,7 @@ containsIngredient(?Dish,Seafood) :- ingredient(?Dish,?Ingredient), seafood(?Ing
 containsIngredient(?Dish,Dairy) :- ingredient(?Dish,?Ingredient), dairy(?Ingredient).
 containsIngredient(?Dish,Egg) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
 containsIngredient(?Dish,Mushroom) :- ingredient(?Dish,?Ingredient), mushroom(?Ingredient).
+containsIngredient(?Dish,Nut) :- ingredient(?Dish,?Ingredient), nut(?Ingredient).
 allergyViolation(?Person,?Dish) :- allergicTo(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
 dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
 
@@ -374,6 +383,14 @@ dishContainsCategory(?Dish,dairyCategory) :- ingredient(?Dish,?Ingredient), dair
 dishContainsCategory(?Dish,eggCategory) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
 veganDish(?Dish) :- vegetarianDish(?Dish), ~dishContainsCategory(?Dish,dairyCategory), ~dishContainsCategory(?Dish,eggCategory).
 
+% Further restrictions (lactose intolerance, tree-nut allergy), mirroring the OWL
+% classes LactoseFreeDish and NutFreeDish. Partial recipes are excluded, as above.
+lactoseFreeDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Dairy).
+nutFreeDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Nut).
+
+% A dish containing two different things the person likes ("I like X and Y").
+suggestBoth(?Person,?Dish) :- likes(?Person,?First), likes(?Person,?Second), ?First != ?Second, containsIngredient(?Dish,?First), containsIngredient(?Dish,?Second), Dish(?Dish).
+
 % Shared-ingredient, dish-family and main-ingredient similarity.
 sameFamily(?Dish1,?Dish2) :- family(?Family,?Dish1), family(?Family,?Dish2), ?Dish1 != ?Dish2.
 sameMainIngredient(?Dish1,?Dish2) :- mainIngredient(?Dish1,?Ingredient), mainIngredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
@@ -386,6 +403,8 @@ suggest(?Person,?Dish) :- likes(?Person,?Family), family(?Family,?Dish), Dish(?D
 % Cuisines provide a general similarity rule for liked dishes.
 sameCuisine(?Dish1,?Dish2) :- cuisine(?Dish1,?Cuisine), cuisine(?Dish2,?Cuisine), ?Dish1 != ?Dish2.
 suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), sameCuisine(?LikedDish,?Dish).
+% A liked family brings in its members' cuisine too (likes Spaghetti -> other Italian dishes).
+suggest(?Person,?Dish) :- likes(?Person,?Family), family(?Family,?Member), sameCuisine(?Member,?Dish).
 
 % Use vegetarianSuggestion to filter general suggestions by the stated diet.
 vegetarianSuggestion(?Person,?Dish) :- vegetarianPerson(?Person), suggest(?Person,?Dish), vegetarianDish(?Dish).
@@ -400,6 +419,9 @@ suggest(?Person,?Dish) :- likes(?Person,?LikedDish), sameMainIngredient(?LikedDi
 @output subsumedBy.
 @output vegetarianDish.
 @output veganDish.
+@output lactoseFreeDish.
+@output nutFreeDish.
+@output suggestBoth.
 @output suggest.
 @output vegetarianSuggestion.
 @output sameCuisine.
@@ -441,6 +463,7 @@ mainIngredient(Karniyarik,Eggplant).
 mainIngredient(ImamBayildi,Eggplant).
 mainIngredient(MercimekCorbasi,Lentil).
 mainIngredient(Pilav,Rice).
+mainIngredient(Baklava,Pistachio).
 mainIngredient(Hamburger,Beef).
 mainIngredient(Cheeseburger,Beef).
 mainIngredient(Steak,Beef).

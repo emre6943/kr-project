@@ -77,3 +77,13 @@ subsumedBy(?Sub,?Top) :- isA(?Sub,?Super), subsumedBy(?Super,?Top).
 
 computes its transitive closure. `meat`, `seafood`, `dairy`, `egg` and `mushroom` are derived
 from it, so Kokorec is classified as a meat dish without any `meat(LambIntestine)` fact.
+
+## Restrictions and "X and Y" questions
+
+- `lactoseFreeDish` and `nutFreeDish` mirror the OWL classes `LactoseFreeDish` and
+  `NutFreeDish`, and return the same dishes.
+- `suggestBoth(Person, Dish)`: the dish contains two different things the person likes, e.g.
+  Emre (eggplant, meat) gets Karniyarik. A person liking mushrooms and cheese gets MushroomPizza
+  and MushroomRisotto.
+- A liked family also suggests dishes of its members' cuisine: V likes Spaghetti, so she gets
+  the Italian dishes, the same six HermiT puts under `SuggestionForV`.

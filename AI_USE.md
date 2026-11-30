@@ -24,3 +24,4 @@ One row per use.
 | 2026-11-30 | Codex | Aligned Datalog recipes and preferences with OWL, preserved Iskender uncertainty, fixed family/category recommendations and partial-recipe safety |
 | 2026-11-30 | Claude | Reviewed the OWL and Nemo knowledge bases with HermiT and Nemo; added a Spice category and vegetable disjointness, narrowed SuggestionForAnshulRao to main ingredients, removed shared-ingredient similarity from the Nemo rules, and recorded observed results in the docs |
 | 2026-11-30 | Claude | Made `hasCuisine` functional (fifth construct beyond ALC) and replaced the flat Datalog category facts with an `isA` hierarchy and a recursive `subsumedBy` rule; checked with HermiT and Nemo |
+| 2026-11-30 | Claude | Added the Nut category, Baklava, and the LactoseFreeDish / NutFreeDish classes to OWL and Datalog; added the liked-family cuisine rule and the suggestBoth rule; checked that HermiT and Nemo agree |

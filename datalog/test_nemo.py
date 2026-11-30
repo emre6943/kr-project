@@ -101,6 +101,12 @@ def main():
     assert_contains("veganDish.csv", [("Chole",), ("AlooGobi",)], "vegan dishes")
     assert_contains("subsumedBy.csv", [("LambIntestine", "Meat"), ("Beef", "Meat"), ("RedMeat", "Meat")],
                     "recursive ingredient hierarchy")
+    assert_contains("lactoseFreeDish.csv", [("Chole",), ("FishAndChips",)], "lactose-free dishes")
+    assert_absent("lactoseFreeDish.csv", [("PaneerCurry",), ("Baklava",), ("TuscanChicken",)], "dairy or partial recipes")
+    assert_absent("nutFreeDish.csv", [("Baklava",), ("HummusWithVegetables",)], "nut or partial recipes")
+    assert_contains("nutFreeDish.csv", [("PaneerCurry",)], "nut-free dishes")
+    assert_contains("suggest.csv", [("V", "MushroomRisotto")], "liked family -> same cuisine")
+    assert_contains("suggestBoth.csv", [("Emre", "Karniyarik")], "dish with two liked things")
     assert_contains("meat.csv", [("LambIntestine",), ("Chicken",)], "meat derived through the hierarchy")
     assert_absent("vegetarianDish.csv", [("Kokorec",)], "Kokorec is meat via LambIntestine -> Lamb -> RedMeat -> Meat")
     assert_absent("veganDish.csv", [("PaneerCurry",), ("PalakPaneer",), ("Menemen",)], "vegan exclusions")
@@ -145,6 +151,8 @@ def main():
 likes(FamilyTest,Pizza).
 likes(MeatTest,Meat).
 likes(MushroomTest,Mushroom).
+likes(BothTest,Mushroom).
+likes(BothTest,Cheese).
 likes(AllergyTest,PaneerCurry).
 allergicTo(AllergyTest,Dairy).
 likes(DislikeTest,MargheritaPizza).
@@ -157,14 +165,17 @@ dislikes(DislikeTest,Cheese).
             with (output / name).open(newline="", encoding="utf-8") as handle:
                 return set(map(tuple, csv.reader(handle)))
         suggestions = exported("suggest.csv")
-        assert {dish for person, dish in suggestions if person == "FamilyTest"} == {
-            "MargheritaPizza", "MushroomPizza"}
+        # Liking the Pizza family suggests its members and, through their cuisine, other Italian dishes.
+        family_test = {dish for person, dish in suggestions if person == "FamilyTest"}
+        assert family_test == {"MargheritaPizza", "MushroomPizza", "SpaghettiBolognese", "MushroomRisotto"}, family_test
         assert ("MeatTest", "Iskender") in suggestions
         assert ("MeatTest", "Steak") in suggestions
         assert ("MeatTest", "Chole") not in suggestions
         # A shared garnish (onion, tomato) alone is not similarity.
         assert ("FamilyTest", "Menemen") not in suggestions
         assert ("MushroomTest", "MushroomPizza") in suggestions
+        both = {dish for person, dish in exported("suggestBoth.csv") if person == "BothTest"}
+        assert both == {"MushroomPizza", "MushroomRisotto"}, both
         safe = exported("safeSuggestion.csv")
         assert ("AllergyTest", "PaneerCurry") in suggestions
         assert ("AllergyTest", "PaneerCurry") not in safe

@@ -136,7 +136,11 @@ Class: Spice
     Annotations: rdfs:comment "Dried seeds, bark or ground blends used for flavour (cumin, cinnamon, garam masala). Plant-based, so a spice never blocks a vegan or vegetarian classification."
     SubClassOf: PlantIngredient
 
-DisjointClasses: Vegetable, Fruit, Grain, Legume, Spice
+Class: Nut
+    Annotations: rdfs:comment "Tree nuts. A plant ingredient, but a common allergen, so it gets its own category."
+    SubClassOf: PlantIngredient
+
+DisjointClasses: Vegetable, Fruit, Grain, Legume, Spice, Nut
 
 
 # Meat subcategories
@@ -252,6 +256,12 @@ Class: Lentil
 Class: KidneyBean
     SubClassOf: Legume
 
+# Nuts
+Class: Pistachio
+    SubClassOf: Nut
+Class: Walnut
+    SubClassOf: Nut
+
 # Mushrooms
 Class: ButtonMushroom
     SubClassOf: Mushroom
@@ -344,6 +354,16 @@ Class: LambDish
 Class: VegetableBasedDish
     Annotations: rdfs:comment "A dish built around a vegetable, e.g. eggplant dishes."
     EquivalentTo: Dish and (hasMainIngredient some Vegetable)
+
+# Dietary restrictions beyond vegetarian and vegan. Like VegetarianDish, they only
+# classify dishes with a closure axiom: an open recipe might still hide dairy or nuts.
+Class: LactoseFreeDish
+    Annotations: rdfs:comment "A dish safe for lactose intolerance: no dairy ingredient."
+    EquivalentTo: Dish and (hasIngredient only (not Dairy))
+
+Class: NutFreeDish
+    Annotations: rdfs:comment "A dish safe for a tree-nut allergy: no nut ingredient."
+    EquivalentTo: Dish and (hasIngredient only (not Nut))
 
 Class: TurkishDish
     EquivalentTo: Dish and (hasCuisine value TurkishCuisine)
@@ -625,6 +645,16 @@ Class: Pilav
         (hasIngredient some Butter),
         (hasCuisine value TurkishCuisine),
         (hasIngredient only (Rice or Butter))
+
+Class: Baklava
+    Annotations: rdfs:label "Baklava"@tr, rdfs:comment "Layered yufka pastry with pistachio and butter (syrup omitted: sugar is not modeled)."
+    SubClassOf:
+        Dish,
+        (hasMainIngredient some Pistachio),
+        (hasIngredient some Yufka),
+        (hasIngredient some Butter),
+        (hasCuisine value TurkishCuisine),
+        (hasIngredient only (Pistachio or Yufka or Butter))
 
 Class: MargheritaPizza
     SubClassOf:

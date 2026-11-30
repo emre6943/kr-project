@@ -45,7 +45,7 @@ Observed with HermiT (ROBOT 1.9.8, `--include-indirect true`):
 | `SuggestionForAnshulRao` | AlooGobi, ChickpeaBurger, Chole, DalTadka, MercimekCorbasi, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
 | `IndianDish` | AlooGobi, Chole, DalTadka, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
 | `VeganDish` | AlooGobi, ChickpeaBurger, Chole, DalTadka, ImamBayildi, PatatesliBorek, PatatesliGozleme, Rajma |
-| `VegetarianDish` | all eight Indian dishes, plus 17 other closed vegetarian dishes (25 in total) |
+| `VegetarianDish` | all eight Indian dishes, plus 18 other closed vegetarian dishes (26 in total, including Baklava) |
 
 ChickpeaBurger and MercimekCorbasi are suggested because their main ingredient (chickpea,
 lentil) is the main ingredient of a dish AnshulRao likes (Chole, DalTadka). Nemo's
@@ -71,6 +71,18 @@ For likes instance checks:
 For `Person and (likes some Pesto)`, select Instances: expect V only.
 For `Person and (likes some Spaghetti)`, select Instances: expect V only.
 These instance queries check the likes assertions, independently of suggestion profiles.
+
+## Dietary restriction checks
+
+| DL Query (Subclasses) | Concrete dishes returned |
+|---|---|
+| `LactoseFreeDish` | AdanaKebab, AlooGobi, ChickpeaBurger, Chole, DalTadka, FishAndChips, Hamburger, ImamBayildi, Karniyarik, KiymaliBorek, Kokorec, Menemen, PatatesliBorek, PatatesliGozleme, Rajma, SpaghettiBolognese, Tandir (17) |
+| `NutFreeDish` | every closed dish except Baklava (38) |
+| `Dish and (hasIngredient some Mushroom) and (hasIngredient some Cheese)` | MushroomPizza, MushroomRisotto |
+
+Baklava (pistachio) is the only dish with a nut. TuscanChicken and HummusWithVegetables are in
+neither diet class: without a closure axiom, they might contain dairy or nuts. Nemo's
+`lactoseFreeDish` and `nutFreeDish` return the same sets.
 
 ## Functional property check
 
