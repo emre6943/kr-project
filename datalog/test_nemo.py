@@ -1,14 +1,54 @@
 #!/usr/bin/env python3
+import argparse
 import csv
+import os
+import platform
 import pathlib
 import shutil
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NMO = ROOT / "tools/nemo/nemo_v0.10.1_aarch64-apple-darwin/nmo"
 RULES = ROOT / "datalog/food.rls"
 RESULTS = ROOT / "datalog/results"
+
+
+
+def find_nemo(explicit=None):
+    configured = explicit or os.environ.get("NEMO_BIN")
+    if configured:
+        candidate = pathlib.Path(configured).expanduser()
+        if candidate.is_file():
+            return str(candidate.resolve())
+        found = shutil.which(configured)
+        if found:
+            return found
+        raise SystemExit(f"Nemo executable not found: {configured}")
+
+    for name in ("nmo", "nemo", "nemo-cli"):
+        found = shutil.which(name)
+        if found:
+            return found
+
+    system = platform.system()
+    machine = platform.machine().lower()
+    arch = "aarch64" if machine in ("arm64", "aarch64") else "x86_64"
+    target = {"Windows": "pc-windows-msvc", "Darwin": "apple-darwin",
+              "Linux": "unknown-linux-gnu"}.get(system)
+    executable = "nmo.exe" if system == "Windows" else "nmo"
+    local = ROOT / "tools/nemo"
+    candidates = [local / executable]
+    if target:
+        candidates.extend(sorted(local.glob(f"nemo_*_{arch}-{target}/{executable}"), reverse=True))
+    for candidate in candidates:
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate.resolve())
+    raise SystemExit(
+        "Nemo executable not found. Install Nemo v0.10.1 for your operating system "
+        "under tools/nemo, add it to PATH, or run with --nemo PATH_TO_NMO "
+        "(alternatively set NEMO_BIN). "
+        "Download: https://github.com/knowsys/nemo/releases/tag/v0.10.1"
+    )
 
 
 def csv_values(filename):
@@ -37,12 +77,15 @@ def assert_absent(filename, rows, label):
 
 
 def main():
-    if not NMO.exists():
-        raise SystemExit(f"Nemo executable not found: {NMO}")
+    parser = argparse.ArgumentParser(description="Run the food knowledge base regression checks.")
+    parser.add_argument("--nemo", help="Path to the Nemo executable (overrides NEMO_BIN)")
+    args = parser.parse_args()
+    nemo = find_nemo(args.nemo)
+    print(f"Using Nemo: {nemo}")
 
     shutil.rmtree(RESULTS, ignore_errors=True)
     completed = subprocess.run(
-        [str(NMO), str(RULES), "--export", "idb", "--export-dir", str(RESULTS),
+        [nemo, str(RULES), "--export", "idb", "--export-dir", str(RESULTS),
          "--overwrite-results", "--report", "short"],
         cwd=ROOT,
         text=True,

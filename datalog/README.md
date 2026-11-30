@@ -1,195 +1,65 @@
-# Nemo Datalog — food knowledge base
+# Food knowledge base (Datalog)
 
-This folder contains the second formalism required by the project: Datalog implemented with Nemo.
+`food.rls` contains dishes, ingredients, preferences and rules for diet classification
+and food recommendations. Nemo runs the rules and exports CSV files to `results/`.
 
-## Files
+## Requirements
 
-- `food.rls` — facts and rules
-- `README.md` — setup, run commands and expected examples
-
-## Installation
-
-Install Nemo according to the course setup or from the project's official release page:
-
-- https://github.com/knowsys/nemo
-
-After installation, confirm the executable is available:
-
-```sh
-nemo --help
-```
+- Python 3 (no additional Python packages).
+- [Nemo 0.10.1](https://github.com/knowsys/nemo/releases/tag/v0.10.1) for your OS and CPU.
+  Extract the release into `tools/nemo/` at the repository root, keeping its folder name.
 
 ## Run
 
 From the repository root:
 
 ```sh
-nemo datalog/food.rls
+python datalog/test_nemo.py
 ```
 
-Alternative executable names used on some Nemo releases may be `nemo-cli` or `nemo.exe`. Use the command printed by the installed package.
+Use `python3` if that is your Python command. The script finds Nemo automatically,
+regenerates `results/` and runs the checks. Success ends with `PASS: Nemo Datalog tests completed`.
+You can also run this file directly in PyCharm.
 
-## Main predicates
-
-- `Dish(Dish)` — all represented dishes
-- `ingredient(Dish, Ingredient)` — dish membership
-- `cuisine(Dish, Cuisine)` — dish cuisine
-- `likes(Person, Food)` — liked ingredient or dish
-- `vegetarianDish(Dish)` — dish inferred without meat or seafood
-- `veganDish(Dish)` — dish with no meat, seafood or dairy
-- `suggest(Person, Dish)` — general suggestions
-- `vegetarianSuggestion(Person, Dish)` — suggestions filtered for vegetarian people
-- `sameCuisine(Dish1, Dish2)` — dishes from the same cuisine
-
-## Allergy and dislike support
-
-The Nemo KB includes optional general safety predicates:
-
-- `allergicTo(Person, Ingredient)`;
-- `dislikes(Person, Ingredient)`;
-- `allergyViolation(Person, Dish)`;
-- `dislikeViolation(Person, Dish)`;
-- `safeSuggestion(Person, Dish)`;
-- `vegetarianSafeSuggestion(Person, Dish)`.
-
-`TestPerson` is only an explicit test case. It likes TomatoSoup and is allergic to Cream, so TomatoSoup must not appear in `safeSuggestion(TestPerson, Dish)`. This demonstrates that safety filtering can be implemented without changing the general `suggest` rules.
-
-## Main inference example
-
-```text
-vegetarianSuggestion(AnshulRao, ?Dish)
-```
-
-The implemented rules first find dishes suggested to AnshulRao from likes or cuisine, then retain only dishes inferred as vegetarian.
-
-## Expected AnshulRao suggestions
-
-Direct likes are the eight Indian dishes:
-
-- PaneerCurry
-- VegBiryani
-- TomatoSoup
-- Chole
-- Rajma
-- DalTadka
-- AlooGobi
-- PalakPaneer
-
-The Indian-cuisine rule may also add matching Indian dishes.
-
-## Important semantic difference
-
-OWL uses an open-world workaround: a separate profile class is maintained per person. Nemo can derive recommendations with one general `suggest(Person, Dish)` rule and filter it by vegetarian status.
-
-## Verification checklist
-
-- The program loads without an arity or syntax error.
-- `vegetarianDish(PaneerCurry)` is derived.
-- `veganDish(PaneerCurry)` is not derived because Paneer and Cream are dairy.
-- `vegetarianDish(SpaghettiBolognese)` is not derived because it contains Beef.
-- `suggest(AnshulRao, PaneerCurry)` is derived.
-- `vegetarianSuggestion(AnshulRao, PaneerCurry)` is derived.
-- The result for every person is derived by rules rather than a separate person-specific profile.
-
-## Verified run — Nemo v0.10.1
-
-The Apple Silicon release was downloaded and verified with SHA-256. The executable was stored locally at:
-
-```text
-tools/nemo/nemo_v0.10.1_aarch64-apple-darwin/nmo
-```
-
-Run and export inferred predicates with:
+If Nemo is installed elsewhere, provide its executable path:
 
 ```sh
-nmo datalog/food.rls --export idb --export-dir datalog/results --overwrite-results --report short
+python datalog/test_nemo.py --nemo "path/to/nmo.exe"
 ```
 
-If `nmo` is not in `PATH`, use the workspace-relative executable path shown above.
+On macOS/Linux the executable is named `nmo`.
 
-### Observed execution
+## CSV columns
 
-- Exit status: successful
-- Reasoning time: 1 ms
-- Total exported derived facts: 245
-- Total facts printed in the IDB run: 112
-- End-to-end result reporting time: 46 ms
+Files have no header. Each row is one fact; columns follow the order below.
 
-### Verified vegetarianDish results
+| File in `results/` | Columns, in order |
+|---|---|
+| `Dish.csv` | dish |
+| `ingredient.csv`, `containsIngredient.csv` | dish, ingredient |
+| `mainIngredient.csv` | dish, main ingredient |
+| `cuisine.csv` | dish, cuisine |
+| `family.csv` | family (e.g. Pizza), dish |
+| `meat.csv`, `seafood.csv`, `dairy.csv`, `egg.csv`, `mushroom.csv` | ingredient in that category |
+| `partialDish.csv` | dish with an incomplete recipe |
+| `dishContainsCategory.csv` | dish, ingredient category |
+| `vegetarianDish.csv`, `veganDish.csv` | dish classified under that diet |
+| `vegetarianPerson.csv` | vegetarian person |
+| `likes.csv` | person, liked ingredient or dish |
+| `allergicTo.csv`, `dislikes.csv` | person, ingredient |
+| `allergyViolation.csv`, `dislikeViolation.csv` | person, dish containing a conflicting ingredient |
+| `suggest.csv` | person, recommended dish |
+| `vegetarianSuggestion.csv` | vegetarian person, recommended vegetarian dish |
+| `safeSuggestion.csv` | person, recommended dish with no known allergy or dislike conflict |
+| `vegetarianSafeSuggestion.csv` | vegetarian person, recommended vegetarian dish with no known conflict |
+| `sameCuisine.csv`, `sameFamily.csv`, `sameMainIngredient.csv`, `sharedIngredient.csv` | dish 1, dish 2 sharing the feature named in the filename |
 
-`AlooGobi`, `ChickpeaBurger`, `Chole`, `DalTadka`, `ImamBayildi`, `MargheritaPizza`, `MushroomPizza`, `PalakPaneer`, `PaneerCurry`, `Rajma`, `TomatoSoup`, and `VegBiryani`.
+For example, `AnshulRao,AlooGobi` in `vegetarianSuggestion.csv` means that
+AlooGobi is a vegetarian recommendation for AnshulRao. Incomplete recipes are
+excluded from vegetarian and vegan classification.
 
-### Verified veganDish results
-
-`AlooGobi`, `ChickpeaBurger`, `Chole`, `DalTadka`, `ImamBayildi`, and `Rajma`.
-
-Dishes containing dairy, including `PaneerCurry`, `PalakPaneer`, `TomatoSoup`, and `VegBiryani`, are vegetarian but not vegan in this model.
-
-### Verified AnshulRao result
-
-The `vegetarianSuggestion(AnshulRao, Dish)` output contains exactly:
-
-- `AlooGobi`
-- `Chole`
-- `DalTadka`
-- `PalakPaneer`
-- `PaneerCurry`
-- `Rajma`
-- `TomatoSoup`
-- `VegBiryani`
-
-### Verified report example
-
-The inference chain is:
-
-```text
-likes(AnshulRao, PaneerCurry)
-  -> suggest(AnshulRao, PaneerCurry)
-  -> vegetarianDish(PaneerCurry)
-  -> vegetarianSuggestion(AnshulRao, PaneerCurry)
-```
-
-This is a general rule-based inference. Unlike the OWL profile, the same rule can apply to every person.
-
-## Expanded dish and similarity coverage
-
-The program now covers the major OWL dishes, including kebabs, börek, gözleme, burgers, pizza, Indian dishes and several partial dishes.
-
-The similarity rules derive:
-
-- `sharedIngredient(Dish1, Dish2)`;
-- `sameFamily(Dish1, Dish2)`;
-- `sameMainIngredient(Dish1, Dish2)`;
-- `sameCuisine(Dish1, Dish2)`.
-
-The `suggest(Person, Dish)` rule uses these relations, liked ingredients and directly liked dishes. A vegetarian person is filtered to `vegetarianDish` through `vegetarianSuggestion(Person, Dish)`.
-
-## Partial dishes
-
-`TuscanChicken` and `HummusWithVegetables` are marked as `partialDish`. The diet rules require a dish not to be partial before vegetarian or vegan classification. This matches the OWL open-world approach: an incomplete recipe must not be assumed vegetarian or vegan.
-
-## Automated Nemo test
-
-Run:
+`evidence.py` creates `evidence.json`, a summary of selected CSV results:
 
 ```sh
-python3 datalog/test_nemo.py
-```
-
-The test exports all IDB predicates and checks:
-
-- PaneerCurry and AlooGobi are vegetarian;
-- Chole and AlooGobi are vegan;
-- PaneerCurry and PalakPaneer are not vegan;
-- Menemen is not vegan because it contains ChickenEgg;
-- SpaghettiBolognese and FishAndChips are not vegetarian;
-- partial dishes are not vegetarian;
-- AnshulRao receives all eight expected vegetarian Indian suggestions;
-- kebab and burger dishes belong to the same dish family;
-- main-ingredient similarity works.
-
-A successful run ends with:
-
-```text
-PASS: Nemo Datalog tests completed
+python datalog/evidence.py
 ```
