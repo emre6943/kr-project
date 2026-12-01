@@ -42,16 +42,19 @@ Files have no header. Each row is one fact; columns follow the order below.
 | `family.csv` | family (e.g. Pizza), dish |
 | `meat.csv`, `seafood.csv`, `dairy.csv`, `egg.csv`, `mushroom.csv` | ingredient in that category, derived from `isA` |
 | `subsumedBy.csv` | ingredient or category, every category above it (recursive closure of `isA`) |
+| `kindOf.csv` | like `subsumedBy`, plus every ingredient paired with itself |
 | `partialDish.csv` | dish with an incomplete recipe |
-| `dishContainsCategory.csv` | dish, ingredient category |
+| `containsIngredient.csv` also lists | dish, every category above each ingredient |
+| `mayContain.csv` | dish, ingredient or category it might contain (Iskender: lamb or beef) |
 | `vegetarianDish.csv`, `veganDish.csv` | dish classified under that diet |
 | `vegetarianPerson.csv` | vegetarian person |
 | `likes.csv` | person, liked ingredient or dish |
 | `allergicTo.csv`, `dislikes.csv` | person, ingredient |
-| `allergyViolation.csv`, `dislikeViolation.csv` | person, dish containing a conflicting ingredient |
+| `allergyViolation.csv`, `dislikeViolation.csv` | person, dish containing (or possibly containing) a conflicting ingredient |
+| `dietViolation.csv` | vegetarian person, dish not known to be vegetarian |
 | `suggest.csv` | person, recommended dish |
 | `vegetarianSuggestion.csv` | vegetarian person, recommended vegetarian dish |
-| `safeSuggestion.csv` | person, recommended dish with no known allergy or dislike conflict |
+| `safeSuggestion.csv` | person, recommended dish with no diet, allergy or dislike conflict |
 | `vegetarianSafeSuggestion.csv` | vegetarian person, recommended vegetarian dish with no known conflict |
 | `sameCuisine.csv`, `sameFamily.csv`, `sameMainIngredient.csv` | dish 1, dish 2 sharing the feature named in the filename |
 

@@ -5,8 +5,8 @@ ontology is consistent and that no named class other than owl:Nothing is unsatis
 In the DL Query tab, enter each expression below. Select Subclasses and disable
 Direct to include indirect subclasses. Ignore owl:Nothing in result comparisons.
 
-These results are expected from the current axioms; they have not yet been verified
-with HermiT. This is a manual checklist, not an automated test suite.
+These results were observed with HermiT (run through ROBOT 1.9.8) on 2026-12-01.
+This is a manual checklist, not an automated test suite.
 
 ## Suggestion profiles
 
@@ -14,12 +14,16 @@ with HermiT. This is a manual checklist, not an automated test suite.
 |---|---|
 | `SuggestionForV` | MargheritaPizza, MushroomPizza, SpaghettiBolognese, MushroomRisotto, TuscanChicken, HummusWithVegetables |
 | `SuggestionForSaketh` | PatatesliBorek, PatatesliGozleme, IspanakliBorek, IspanakliGozleme, AlooGobi, PalakPaneer, VegBiryani |
-| `SuggestionForEmre` | AdanaKebab, Beyti, Cheeseburger, Hamburger, Iskender, Karniyarik, KiymaliBorek, KiymaliGozleme, Kokorec, SpaghettiBolognese, Steak, Tandir, TuscanChicken, ImamBayildi, ChickpeaBurger |
+| `SuggestionForEmre` | the 21 Turkish dishes (all kebabs, börek and gözleme, Kokorec, Karniyarik, ImamBayildi, Menemen, MercimekCorbasi, Pilav, Baklava), Cheeseburger, Hamburger, ChickpeaBurger, SpaghettiBolognese, Steak, TuscanChicken (27) |
 
 The V query should additionally return the named categories Pizza, Spaghetti and
-ItalianDish. The Emre query should additionally return MeatDish, Kebab and Burger.
+ItalianDish. The Emre query should additionally return MeatDish, LambDish, TurkishDish,
+Kebab, Borek, Gozleme and Burger.
 These categories are not extra concrete recipes. No other named categories are expected.
 FishAndChips must not be inferred as a suggestion for Saketh.
+
+Emre's profile includes the Turkish cuisine because he likes Iskender and Beyti, the same
+way V's includes the Italian cuisine. Nemo's `suggest(Emre, ?Dish)` returns the same 27 dishes.
 
 ## Diet and ingredient checks
 
@@ -79,6 +83,8 @@ These instance queries check the likes assertions, independently of suggestion p
 | `LactoseFreeDish` | AdanaKebab, AlooGobi, ChickpeaBurger, Chole, DalTadka, FishAndChips, Hamburger, ImamBayildi, Karniyarik, KiymaliBorek, Kokorec, Menemen, PatatesliBorek, PatatesliGozleme, Rajma, SpaghettiBolognese, Tandir (17) |
 | `NutFreeDish` | every closed dish except Baklava (38) |
 | `Dish and (hasIngredient some Mushroom) and (hasIngredient some Cheese)` | MushroomPizza, MushroomRisotto |
+| `LambDish` | AdanaKebab, Beyti, Kokorec, Tandir |
+| `Dish and (hasMainIngredient some Meat)` | AdanaKebab, Beyti, Cheeseburger, Hamburger, Iskender, Kokorec, Steak, Tandir |
 
 Baklava (pistachio) is the only dish with a nut. TuscanChicken and HummusWithVegetables are in
 neither diet class: without a closure axiom, they might contain dairy or nuts. Nemo's
@@ -111,6 +117,18 @@ class stays empty. Spices are a separate `Spice` category, so they do not count.
 ## Live verification status
 
 Checked from the command line with HermiT via ROBOT: the ontology is consistent, has no
-unsatisfiable named classes and is in OWL 2 DL (141 classes, 428 logical axioms). The class
+unsatisfiable named classes and is in OWL 2 DL (148 classes, 443 logical axioms). The class
 lists above are from that run. Protégé screenshots and the reasoning time are still to be
 captured for the report.
+
+## Class-level checks
+
+| DL Query | Expected |
+|---|---|
+| `VeganDish and (hasIngredient some Cheese)` | unsatisfiable: a vegan dish cannot contain cheese |
+| `VegetarianDish and (hasIngredient some Meat)` | unsatisfiable |
+
+## Inverse property check
+
+`BurgerBun SubClassOf: isIngredientOf only Burger` uses the inverse of `hasIngredient`. A new
+class `Dish and (hasIngredient some BurgerBun)` is inferred to be a `Burger`, without stating it.

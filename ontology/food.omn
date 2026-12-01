@@ -7,7 +7,7 @@ Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
 Ontology: <http://example.org/kr-group40/food>
 
     Annotations:
-        rdfs:comment "Food ontology for the XM_0059 Knowledge Representation project (VU 2026, group 40). Step 1: ingredients and their categories."
+        rdfs:comment "Food ontology for the XM_0059 Knowledge Representation project (VU 2026, group 40). Ingredients and their categories, dishes, cuisines, and people with their likes."
 
 AnnotationProperty: rdfs:comment
 
@@ -187,11 +187,14 @@ Class: Ginger
     SubClassOf: Vegetable
 Class: Cauliflower
     SubClassOf: Vegetable
+Class: Basil
+    Annotations: rdfs:comment "A herb. Herbs used fresh count as vegetables here (culinary classification), like parsley."
+    SubClassOf: Vegetable
 
 # Distinct vegetables are disjoint. Without this, "some Onion and some Tomato and some
 # Garlic" could be one individual, and MultiIngredientVegetableDish (min 3 Vegetable)
 # would never be inferred.
-DisjointClasses: Eggplant, Tomato, Onion, Garlic, BellPepper, Potato, Spinach, Zucchini, Carrot, ChiliPepper, Lettuce, Parsley, Ginger, Cauliflower
+DisjointClasses: Eggplant, Tomato, Onion, Garlic, BellPepper, Potato, Spinach, Zucchini, Carrot, ChiliPepper, Lettuce, Parsley, Ginger, Cauliflower, Basil
 Class: Cumin
     Annotations: rdfs:comment "Common Indian cooking spice."
     SubClassOf: Spice
@@ -236,7 +239,8 @@ Class: Lavash
     Annotations: rdfs:label "lavaş"@tr
     SubClassOf: Bread
 Class: BurgerBun
-    SubClassOf: Bread
+    Annotations: rdfs:comment "A burger bun is only ever used in a burger. Stated with the inverse property, so any dish that lists a burger bun is inferred to be a Burger (and so American)."
+    SubClassOf: Bread, (isIngredientOf only Burger)
 Class: Yufka
     Annotations: rdfs:comment "Thin sheets of wheat dough used for börek and gözleme."
     SubClassOf: Grain
@@ -311,7 +315,7 @@ Class: Butter
     SubClassOf: Dairy
 Class: Paneer
     Annotations: rdfs:comment "Fresh Indian cheese made from milk."
-    SubClassOf: Dairy
+    SubClassOf: Cheese
 Class: Cream
     Annotations: rdfs:comment "Dairy cream used in some Indian curries and soups."
     SubClassOf: Dairy
@@ -358,7 +362,7 @@ Class: VegetableBasedDish
 # Dietary restrictions beyond vegetarian and vegan. Like VegetarianDish, they only
 # classify dishes with a closure axiom: an open recipe might still hide dairy or nuts.
 Class: LactoseFreeDish
-    Annotations: rdfs:comment "A dish safe for lactose intolerance: no dairy ingredient."
+    Annotations: rdfs:comment "A dish safe for lactose intolerance. Conservative: it excludes every dairy ingredient, also butter and aged cheese, which contain little lactose. So it is really dairy-free: every dish in this class is lactose-free, but a dish with only butter is left out."
     EquivalentTo: Dish and (hasIngredient only (not Dairy))
 
 Class: NutFreeDish
@@ -486,7 +490,7 @@ Class: Kokorec
     Annotations: rdfs:label "Kokoreç"@tr
     SubClassOf:
         Dish,
-        (hasIngredient some LambIntestine),
+        (hasMainIngredient some LambIntestine),
         (hasIngredient some Bread),
         (hasIngredient some Tomato),
         (hasIngredient some ChiliPepper),
@@ -662,7 +666,8 @@ Class: MargheritaPizza
         (hasIngredient some PizzaDough),
         (hasIngredient some Tomato),
         (hasIngredient some Cheese),
-        (hasIngredient only (PizzaDough or Tomato or Cheese))
+        (hasIngredient some Basil),
+        (hasIngredient only (PizzaDough or Tomato or Cheese or Basil))
 
 Class: MushroomPizza
     SubClassOf:
@@ -713,6 +718,7 @@ Class: Steak
         (hasIngredient only (Beef or Butter or Garlic))
 
 Class: SpaghettiBolognese
+    Annotations: rdfs:comment "The international version (pasta, beef, tomato, onion, garlic), not the traditional ragu alla bolognese, which has no garlic and adds carrot, celery, pancetta, wine and milk."
     SubClassOf:
         Spaghetti,
         (hasIngredient some Pasta),
@@ -782,7 +788,7 @@ Class: VegBiryani
         (hasIngredient only (BasmatiRice or Potato or Carrot or Onion or Tomato or Yogurt or Cardamom or Cinnamon or Cumin))
 
 Class: TomatoSoup
-    Annotations: rdfs:comment "Vegetarian tomato soup made with tomato, onion, garlic, cream and herbs."
+    Annotations: rdfs:comment "Indian-style tomato soup (tamatar shorba): tomato, onion, garlic, cream and ground coriander."
     SubClassOf:
         Dish,
         (hasMainIngredient some Tomato),
@@ -865,7 +871,8 @@ Class: PalakPaneer
 #
 # A diet is something a person states, so the diet classes are primitive.
 # OWL cannot turn an individual's likes into dish suggestions on its own
-# (likes points at ingredient classes, and dishes are classes too), so each
+# ("likes some Eggplant" points at some unnamed eggplant, not at the eggplant
+# inside a dish, and dishes are classes too), so each
 # person gets a profile: a defined class that the reasoner fills with dishes.
 # ---------------------------------------------------------------------------
 
@@ -921,8 +928,8 @@ Individual: AnshulRao
 # (Pizza -> Italian). Never a similarity score.
 
 Class: SuggestionForEmre
-    Annotations: rdfs:comment "Profile of Emre: no diet; dishes with eggplant or meat, plus the families of the dishes he likes (kebabs, burgers). OWL workaround: a person's likes cannot become suggestions automatically, so the profile is a class. Datalog does this with one general rule for everyone."
-    EquivalentTo: Dish and ((hasIngredient some (Eggplant or Meat)) or Kebab or Burger)
+    Annotations: rdfs:comment "Profile of Emre: no diet; dishes with eggplant or meat, plus the families (kebabs, burgers) and the cuisine (Turkish) of the dishes he likes. OWL workaround: a person's likes cannot become suggestions automatically, so the profile is a class. Datalog does this with one general rule for everyone."
+    EquivalentTo: Dish and ((hasIngredient some (Eggplant or Meat)) or Kebab or Burger or (hasCuisine value TurkishCuisine))
 
 Class: SuggestionForSaketh
     Annotations: rdfs:comment "Profile of Saketh: vegetarian dishes with potato or spinach. Same OWL workaround as SuggestionForEmre."

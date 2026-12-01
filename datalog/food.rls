@@ -112,6 +112,7 @@ ingredient(PalakPaneer,GaramMasala).
 ingredient(MargheritaPizza,Tomato).
 ingredient(MargheritaPizza,Cheese).
 ingredient(MargheritaPizza,PizzaDough).
+ingredient(MargheritaPizza,Basil).
 ingredient(MushroomPizza,ButtonMushroom).
 ingredient(MushroomPizza,Tomato).
 ingredient(MushroomPizza,Cheese).
@@ -137,7 +138,6 @@ ingredient(AdanaKebab,Lamb).
 ingredient(AdanaKebab,ChiliPepper).
 ingredient(AdanaKebab,Onion).
 ingredient(AdanaKebab,Lavash).
-ingredient(AdanaKebab,Tomato).
 
 ingredient(Beyti,Lamb).
 ingredient(Beyti,Garlic).
@@ -148,6 +148,9 @@ ingredient(Beyti,Butter).
 
 % OWL requires Lamb OR Beef: only their common category is certain here.
 ingredient(Iskender,RedMeat).
+% What it may contain, used only for allergy and dislike checks.
+possibleIngredient(Iskender,Lamb).
+possibleIngredient(Iskender,Beef).
 ingredient(Iskender,Pide).
 ingredient(Iskender,Tomato).
 ingredient(Iskender,Yogurt).
@@ -263,7 +266,7 @@ isA(Cod,Seafood).
 isA(Salmon,Seafood).
 isA(Tuna,Seafood).
 isA(Shrimp,Seafood).
-isA(Paneer,Dairy).
+isA(Paneer,Cheese).
 isA(Cream,Dairy).
 isA(Cheese,Dairy).
 isA(Yogurt,Dairy).
@@ -275,6 +278,52 @@ isA(Pistachio,Nut).
 isA(Walnut,Nut).
 isA(Portobello,Mushroom).
 isA(Shiitake,Mushroom).
+
+% Plant hierarchy, also mirroring OWL. Vegan is defined over it below.
+isA(Eggplant,Vegetable).
+isA(Tomato,Vegetable).
+isA(Onion,Vegetable).
+isA(Garlic,Vegetable).
+isA(BellPepper,Vegetable).
+isA(Potato,Vegetable).
+isA(Spinach,Vegetable).
+isA(Zucchini,Vegetable).
+isA(Carrot,Vegetable).
+isA(ChiliPepper,Vegetable).
+isA(Lettuce,Vegetable).
+isA(Parsley,Vegetable).
+isA(Ginger,Vegetable).
+isA(Cauliflower,Vegetable).
+isA(Basil,Vegetable).
+isA(Cumin,Spice).
+isA(Coriander,Spice).
+isA(GaramMasala,Spice).
+isA(Cardamom,Spice).
+isA(Cinnamon,Spice).
+isA(Apple,Fruit).
+isA(Lemon,Fruit).
+isA(Banana,Fruit).
+isA(Strawberry,Fruit).
+isA(Rice,Grain).
+isA(Wheat,Grain).
+isA(Bulgur,Grain).
+isA(Bread,Grain).
+isA(Yufka,Grain).
+isA(PizzaDough,Grain).
+isA(Pasta,Grain).
+isA(Pide,Bread).
+isA(Lavash,Bread).
+isA(BurgerBun,Bread).
+isA(BasmatiRice,Rice).
+isA(Chickpea,Legume).
+isA(Lentil,Legume).
+isA(KidneyBean,Legume).
+isA(Vegetable,PlantIngredient).
+isA(Fruit,PlantIngredient).
+isA(Grain,PlantIngredient).
+isA(Legume,PlantIngredient).
+isA(Spice,PlantIngredient).
+isA(Nut,PlantIngredient).
 
 % Recursive rule: subsumedBy is the transitive closure of isA, so LambIntestine
 % reaches Meat through Lamb -> RedMeat -> Meat without a flat meat(...) fact.
@@ -358,47 +407,65 @@ likes(TestPerson,TomatoSoup).
 allergicTo(TestPerson,Cream).
 dislikes(TestPerson,Cheese).
 
-% Category membership is also usable for likes and allergy checks.
-containsIngredient(?Dish,?Ingredient) :- ingredient(?Dish,?Ingredient).
-containsIngredient(?Dish,Meat) :- ingredient(?Dish,?Ingredient), meat(?Ingredient).
-containsIngredient(?Dish,Seafood) :- ingredient(?Dish,?Ingredient), seafood(?Ingredient).
-containsIngredient(?Dish,Dairy) :- ingredient(?Dish,?Ingredient), dairy(?Ingredient).
-containsIngredient(?Dish,Egg) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
-containsIngredient(?Dish,Mushroom) :- ingredient(?Dish,?Ingredient), mushroom(?Ingredient).
-containsIngredient(?Dish,Nut) :- ingredient(?Dish,?Ingredient), nut(?Ingredient).
+% kindOf is subsumedBy plus the term itself: Lamb is a kind of Lamb, RedMeat and Meat.
+kindOf(?Term,?Term) :- ingredient(?Dish,?Term).
+kindOf(?Term,?Term) :- possibleIngredient(?Dish,?Term).
+kindOf(?Sub,?Super) :- subsumedBy(?Sub,?Super).
+
+% A main ingredient is an ingredient (OWL: hasMainIngredient is a sub-property of hasIngredient).
+ingredient(?Dish,?Ingredient) :- mainIngredient(?Dish,?Ingredient).
+
+% A dish contains its ingredients and every category above them, at any level
+% (Kokorec contains LambIntestine, Lamb, Offal, RedMeat and Meat).
+containsIngredient(?Dish,?Category) :- ingredient(?Dish,?Ingredient), kindOf(?Ingredient,?Category).
+% What a dish might contain when the recipe leaves a choice open (Iskender: lamb or beef).
+mayContain(?Dish,?Category) :- possibleIngredient(?Dish,?Ingredient), kindOf(?Ingredient,?Category).
+
+% Allergies and dislikes can name an ingredient, a category, a dish or a dish family.
 allergyViolation(?Person,?Dish) :- allergicTo(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
+allergyViolation(?Person,?Dish) :- allergicTo(?Person,?Ingredient), mayContain(?Dish,?Ingredient).
 dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Ingredient), containsIngredient(?Dish,?Ingredient).
+dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Ingredient), mayContain(?Dish,?Ingredient).
+dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Dish), Dish(?Dish).
+dislikeViolation(?Person,?Dish) :- dislikes(?Person,?Family), family(?Family,?Dish).
+% A vegetarian person is never offered a dish that is not known to be vegetarian.
+dietViolation(?Person,?Dish) :- vegetarianPerson(?Person), Dish(?Dish), ~vegetarianDish(?Dish).
 
-safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~partialDish(?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
-vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~partialDish(?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+% Safe suggestions respect the diet, the allergies and the dislikes of the person.
+% Partial recipes are left out: their unlisted ingredients are unknown.
+safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~partialDish(?Dish), ~dietViolation(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
+vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
 
-% Vegetarian dishes: a dish is vegetarian if it contains neither meat nor seafood.
-vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~dishContainsCategory(?Dish,meatCategory), ~dishContainsCategory(?Dish,seafoodCategory).
+% Vegetarian dishes: a complete recipe that contains neither meat nor seafood.
+vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Meat), ~containsIngredient(?Dish,Seafood).
 
-dishContainsCategory(?Dish,meatCategory) :- ingredient(?Dish,?Ingredient), meat(?Ingredient).
-dishContainsCategory(?Dish,seafoodCategory) :- ingredient(?Dish,?Ingredient), seafood(?Ingredient).
-
-% Vegan dishes exclude meat, seafood and dairy.
-dishContainsCategory(?Dish,dairyCategory) :- ingredient(?Dish,?Ingredient), dairy(?Ingredient).
-dishContainsCategory(?Dish,eggCategory) :- ingredient(?Dish,?Ingredient), egg(?Ingredient).
-veganDish(?Dish) :- vegetarianDish(?Dish), ~dishContainsCategory(?Dish,dairyCategory), ~dishContainsCategory(?Dish,eggCategory).
+% Vegan dishes, defined positively like the OWL class VeganDish: every ingredient is a
+% plant or a mushroom. An ingredient without a category (Pesto) therefore blocks vegan.
+veganIngredient(?Ingredient) :- kindOf(?Ingredient,PlantIngredient).
+veganIngredient(?Ingredient) :- kindOf(?Ingredient,Mushroom).
+nonVeganDish(?Dish) :- ingredient(?Dish,?Ingredient), ~veganIngredient(?Ingredient).
+veganDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~nonVeganDish(?Dish).
 
 % Further restrictions (lactose intolerance, tree-nut allergy), mirroring the OWL
 % classes LactoseFreeDish and NutFreeDish. Partial recipes are excluded, as above.
+% lactoseFreeDish is conservative: it excludes every dairy ingredient, also butter.
 lactoseFreeDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Dairy).
 nutFreeDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Nut).
 
 % A dish containing two different things the person likes ("I like X and Y").
-suggestBoth(?Person,?Dish) :- likes(?Person,?First), likes(?Person,?Second), ?First != ?Second, containsIngredient(?Dish,?First), containsIngredient(?Dish,?Second), Dish(?Dish).
+% Two different ingredients are required, so lamb alone does not count as "meat and lamb".
+suggestBoth(?Person,?Dish) :- likes(?Person,?First), likes(?Person,?Second), ?First != ?Second, ingredient(?Dish,?Ingredient1), ingredient(?Dish,?Ingredient2), ?Ingredient1 != ?Ingredient2, kindOf(?Ingredient1,?First), kindOf(?Ingredient2,?Second).
 
-% Shared-ingredient, dish-family and main-ingredient similarity.
+% Dish-family and main-ingredient similarity.
 sameFamily(?Dish1,?Dish2) :- family(?Family,?Dish1), family(?Family,?Dish2), ?Dish1 != ?Dish2.
 sameMainIngredient(?Dish1,?Dish2) :- mainIngredient(?Dish1,?Ingredient), mainIngredient(?Dish2,?Ingredient), ?Dish1 != ?Dish2.
 
-% Direct and ingredient-based suggestions.
-suggest(?Person,?Dish) :- likes(?Person,?LikedDish), Dish(?LikedDish), Dish(?Dish), ?LikedDish = ?Dish.
+% Direct, ingredient-based, family-based and cuisine-based suggestions.
+% suggest is the unfiltered candidate set; the diet and safety filters come after it.
+suggest(?Person,?Dish) :- likes(?Person,?Dish), Dish(?Dish).
 suggest(?Person,?Dish) :- likes(?Person,?LikedIngredient), containsIngredient(?Dish,?LikedIngredient), Dish(?Dish).
 suggest(?Person,?Dish) :- likes(?Person,?Family), family(?Family,?Dish), Dish(?Dish).
+suggest(?Person,?Dish) :- likes(?Person,?Cuisine), cuisine(?Dish,?Cuisine).
 
 % Cuisines provide a general similarity rule for liked dishes.
 sameCuisine(?Dish1,?Dish2) :- cuisine(?Dish1,?Cuisine), cuisine(?Dish2,?Cuisine), ?Dish1 != ?Dish2.
@@ -457,6 +524,7 @@ family(Pizza,MushroomPizza).
 family(Spaghetti,SpaghettiBolognese).
 
 mainIngredient(AdanaKebab,Lamb).
+mainIngredient(Kokorec,LambIntestine).
 mainIngredient(Beyti,Lamb).
 mainIngredient(Tandir,Lamb).
 mainIngredient(Karniyarik,Eggplant).

@@ -18,7 +18,7 @@
    Enter `VeganDish`, select **Subclasses**, disable **Direct** and click **Execute**.
 
 Use **Synchronize reasoner** after editing in Protege. Reopen the file after changes
-made outside Protege. The current ontology still needs verification with HermiT.
+made outside Protege.
 
 ## Main concepts
 
