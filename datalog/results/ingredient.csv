@@ -9,9 +9,13 @@ AlooGobi,Ginger
 AlooGobi,Onion
 AlooGobi,Potato
 AlooGobi,Tomato
+AlooGobi,Turmeric
 Baklava,Butter
 Baklava,Pistachio
+Baklava,Sugar
 Baklava,Yufka
+BalKaymak,Cream
+BalKaymak,Honey
 Beyti,Butter
 Beyti,Garlic
 Beyti,Lamb
@@ -55,6 +59,7 @@ HummusWithVegetables,Chickpea
 HummusWithVegetables,Vegetable
 ImamBayildi,Eggplant
 ImamBayildi,Garlic
+ImamBayildi,OliveOil
 ImamBayildi,Onion
 ImamBayildi,Tomato
 Iskender,Butter
@@ -99,6 +104,7 @@ MercimekCorbasi,Butter
 MercimekCorbasi,Carrot
 MercimekCorbasi,Lentil
 MercimekCorbasi,Onion
+MercimekCorbasi,Water
 MushroomPizza,ButtonMushroom
 MushroomPizza,Cheese
 MushroomPizza,PizzaDough
@@ -124,6 +130,9 @@ PaneerCurry,Ginger
 PaneerCurry,Onion
 PaneerCurry,Paneer
 PaneerCurry,Tomato
+PannaCotta,Cream
+PannaCotta,Gelatine
+PannaCotta,Sugar
 PatatesliBorek,Onion
 PatatesliBorek,Potato
 PatatesliBorek,Yufka
@@ -140,6 +149,8 @@ PeynirliGozleme,Cheese
 PeynirliGozleme,Yufka
 Pilav,Butter
 Pilav,Rice
+Pilav,Salt
+Pilav,Water
 Rajma,Cumin
 Rajma,GaramMasala
 Rajma,Garlic
@@ -170,6 +181,7 @@ TomatoSoup,Cream
 TomatoSoup,Garlic
 TomatoSoup,Onion
 TomatoSoup,Tomato
+TomatoSoup,Water
 TuscanChicken,Chicken
 VegBiryani,BasmatiRice
 VegBiryani,Cardamom

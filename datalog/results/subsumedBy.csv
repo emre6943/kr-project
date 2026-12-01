@@ -26,6 +26,7 @@ Carrot,PlantIngredient
 Carrot,Vegetable
 Cauliflower,PlantIngredient
 Cauliflower,Vegetable
+Caviar,Seafood
 Cheese,Dairy
 Chicken,Meat
 Chicken,Poultry
@@ -49,9 +50,11 @@ GaramMasala,PlantIngredient
 GaramMasala,Spice
 Garlic,PlantIngredient
 Garlic,Vegetable
+Gelatine,OtherAnimalProduct
 Ginger,PlantIngredient
 Ginger,Vegetable
 Grain,PlantIngredient
+Honey,OtherAnimalProduct
 KidneyBean,Legume
 KidneyBean,PlantIngredient
 Lamb,Meat
@@ -73,6 +76,8 @@ Lettuce,Vegetable
 Milk,Dairy
 Nut,PlantIngredient
 Offal,Meat
+OliveOil,PlantIngredient
+OliveOil,VegetableOil
 Onion,PlantIngredient
 Onion,Vegetable
 Paneer,Cheese
@@ -98,6 +103,7 @@ RedMeat,Meat
 Rice,Grain
 Rice,PlantIngredient
 Salmon,Seafood
+Salt,Mineral
 Shiitake,Mushroom
 Shrimp,Seafood
 Spice,PlantIngredient
@@ -105,14 +111,19 @@ Spinach,PlantIngredient
 Spinach,Vegetable
 Strawberry,Fruit
 Strawberry,PlantIngredient
+Sugar,PlantIngredient
 Tomato,PlantIngredient
 Tomato,Vegetable
 Tuna,Seafood
 TurkeyMeat,Meat
 TurkeyMeat,Poultry
+Turmeric,PlantIngredient
+Turmeric,Spice
 Vegetable,PlantIngredient
+VegetableOil,PlantIngredient
 Walnut,Nut
 Walnut,PlantIngredient
+Water,Mineral
 Wheat,Grain
 Wheat,PlantIngredient
 Yogurt,Dairy

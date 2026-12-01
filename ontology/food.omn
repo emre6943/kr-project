@@ -115,7 +115,13 @@ Class: Dairy
 Class: Egg
     SubClassOf: Ingredient
 
-DisjointClasses: PlantIngredient, Mushroom, Meat, Seafood, Dairy, Egg
+Class: Mineral
+    Annotations: rdfs:comment "Ingredients that are neither plant nor animal: salt and water. Allowed in every diet."
+    SubClassOf: Ingredient
+Class: OtherAnimalProduct
+    Annotations: rdfs:comment "Animal products that are neither meat, seafood, dairy nor egg: honey and gelatine. Never vegan. Honey is vegetarian; gelatine is made from animal skin and bones, so VegetarianDish excludes it by name."
+    SubClassOf: Ingredient
+DisjointClasses: PlantIngredient, Mushroom, Meat, Seafood, Dairy, Egg, Mineral, OtherAnimalProduct
 
 
 # Plant subcategories (culinary, not botanical: a tomato counts as a vegetable)
@@ -140,7 +146,12 @@ Class: Nut
     Annotations: rdfs:comment "Tree nuts. A plant ingredient, but a common allergen, so it gets its own category."
     SubClassOf: PlantIngredient
 
-DisjointClasses: Vegetable, Fruit, Grain, Legume, Spice, Nut
+Class: VegetableOil
+    SubClassOf: PlantIngredient
+Class: Sugar
+    Annotations: rdfs:comment "Cane or beet sugar: a plant product. Honey would need an animal-product category and is not modelled."
+    SubClassOf: PlantIngredient
+DisjointClasses: Vegetable, Fruit, Grain, Legume, Spice, Nut, VegetableOil, Sugar
 
 
 # Meat subcategories
@@ -325,6 +336,26 @@ Class: ChickenEgg
     SubClassOf: Egg
 
 
+# Other animal products
+Class: Honey
+    SubClassOf: OtherAnimalProduct
+Class: Gelatine
+    SubClassOf: OtherAnimalProduct
+DisjointClasses: Honey, Gelatine
+Class: Caviar
+    Annotations: rdfs:comment "Fish roe."
+    SubClassOf: Seafood
+Class: Turmeric
+    SubClassOf: Spice
+
+# Oils and minerals
+Class: OliveOil
+    SubClassOf: VegetableOil
+Class: Salt
+    SubClassOf: Mineral
+Class: Water
+    SubClassOf: Mineral
+
 # Pesto has no fixed recipe or inferred diet category.
 Class: Pesto
     Annotations: rdfs:comment "Pesto ingredient; recipe and dairy content unspecified."
@@ -346,10 +377,10 @@ Class: MushroomDish
 
 Class: VegetarianDish
     Annotations: rdfs:comment "Only works for dishes with a closure axiom: under the open-world assumption, a dish without one might still contain meat."
-    EquivalentTo: Dish and (hasIngredient only (not (Meat or Seafood)))
+    EquivalentTo: Dish and (hasIngredient only (not (Meat or Seafood or Gelatine)))
 
 Class: VeganDish
-    EquivalentTo: Dish and (hasIngredient only (PlantIngredient or Mushroom))
+    EquivalentTo: Dish and (hasIngredient only (PlantIngredient or Mushroom or Mineral))
 
 Class: LambDish
     Annotations: rdfs:comment "Uses the sub-property hasMainIngredient. Iskender is NOT inferred here: its main ingredient is lamb or beef, which does not entail lamb."
@@ -433,6 +464,12 @@ Class: IndianCurry
 
 
 # ---------------------------------------------------------------------------
+# Recipes are simplified on purpose. Salt, water, sugar and oil are listed only where
+# they define the dish (the syrup of baklava, the olive oil of imam bayildi, the water
+# of a soup or a pilav), not in every recipe. Optional preparation steps are left out:
+# some borek and gozleme are brushed with egg, milk or butter, and a dal tadka can be
+# made with ghee. We model the variant without them, which also keeps the diet classes
+# varied enough to test (patatesli gozleme is the one vegan gozleme).
 # Dishes. The original recipes list what they contain ("some") and close the list
 # ("only"), so the reasoner can also conclude what it does NOT contain.
 # ---------------------------------------------------------------------------
@@ -617,7 +654,8 @@ Class: ImamBayildi
         (hasIngredient some Tomato),
         (hasIngredient some Garlic),
         (hasCuisine value TurkishCuisine),
-        (hasIngredient only (Eggplant or Onion or Tomato or Garlic))
+        (hasIngredient some OliveOil),
+        (hasIngredient only (Eggplant or Onion or Tomato or Garlic or OliveOil))
 
 Class: Menemen
     Annotations: rdfs:label "Menemen"@tr
@@ -639,7 +677,8 @@ Class: MercimekCorbasi
         (hasIngredient some Carrot),
         (hasIngredient some Butter),
         (hasCuisine value TurkishCuisine),
-        (hasIngredient only (Lentil or Onion or Carrot or Butter))
+        (hasIngredient some Water),
+        (hasIngredient only (Lentil or Onion or Carrot or Butter or Water))
 
 Class: Pilav
     Annotations: rdfs:label "Pilav"@tr
@@ -648,7 +687,9 @@ Class: Pilav
         (hasMainIngredient some Rice),
         (hasIngredient some Butter),
         (hasCuisine value TurkishCuisine),
-        (hasIngredient only (Rice or Butter))
+        (hasIngredient some Water),
+        (hasIngredient some Salt),
+        (hasIngredient only (Rice or Butter or Water or Salt))
 
 Class: Baklava
     Annotations: rdfs:label "Baklava"@tr, rdfs:comment "Layered yufka pastry with pistachio and butter (syrup omitted: sugar is not modeled)."
@@ -658,7 +699,8 @@ Class: Baklava
         (hasIngredient some Yufka),
         (hasIngredient some Butter),
         (hasCuisine value TurkishCuisine),
-        (hasIngredient only (Pistachio or Yufka or Butter))
+        (hasIngredient some Sugar),
+        (hasIngredient only (Pistachio or Yufka or Butter or Sugar))
 
 Class: MargheritaPizza
     SubClassOf:
@@ -757,6 +799,25 @@ Class: Omelette
         (hasIngredient only (ChickenEgg or Butter))
 
 
+Class: BalKaymak
+    Annotations: rdfs:label "Bal kaymak"@tr, rdfs:comment "Turkish breakfast dish: honey with clotted cream. Vegetarian but not vegan, because of both the cream and the honey."
+    SubClassOf:
+        Dish,
+        (hasMainIngredient some Honey),
+        (hasIngredient some Cream),
+        (hasCuisine value TurkishCuisine),
+        (hasIngredient only (Honey or Cream))
+
+Class: PannaCotta
+    Annotations: rdfs:comment "Italian dessert of cream and sugar set with gelatine. It contains no meat or fish and still is not vegetarian, because of the gelatine."
+    SubClassOf:
+        Dish,
+        (hasMainIngredient some Cream),
+        (hasIngredient some Sugar),
+        (hasIngredient some Gelatine),
+        (hasCuisine value ItalianCuisine),
+        (hasIngredient only (Cream or Sugar or Gelatine))
+
 # Indian dishes
 Class: PaneerCurry
     Annotations: rdfs:comment "North Indian-style paneer curry; a vegetarian curry with paneer, tomato, onion, ginger, garlic and cream."
@@ -797,7 +858,8 @@ Class: TomatoSoup
         (hasIngredient some Cream),
         (hasIngredient some Coriander),
         (hasCuisine value IndianCuisine),
-        (hasIngredient only (Tomato or Onion or Garlic or Cream or Coriander))
+        (hasIngredient some Water),
+        (hasIngredient only (Tomato or Onion or Garlic or Cream or Coriander or Water))
 
 Class: Chole
     Annotations: rdfs:comment "Chickpea curry made with chickpeas, tomato, onion, ginger and Indian spices."
@@ -850,7 +912,8 @@ Class: AlooGobi
         (hasIngredient some Ginger),
         (hasIngredient some Cumin),
         (hasIngredient some Coriander),
-        (hasIngredient only (Potato or Cauliflower or Tomato or Onion or Ginger or Cumin or Coriander))
+        (hasIngredient some Turmeric),
+        (hasIngredient only (Potato or Cauliflower or Tomato or Onion or Ginger or Cumin or Coriander or Turmeric))
 
 Class: PalakPaneer
     Annotations: rdfs:comment "Paneer cooked in a spinach sauce with tomato, onion, cream and Indian spices."

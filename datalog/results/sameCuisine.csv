@@ -1,4 +1,5 @@
 AdanaKebab,Baklava
+AdanaKebab,BalKaymak
 AdanaKebab,Beyti
 AdanaKebab,ImamBayildi
 AdanaKebab,Iskender
@@ -26,6 +27,7 @@ AlooGobi,Rajma
 AlooGobi,TomatoSoup
 AlooGobi,VegBiryani
 Baklava,AdanaKebab
+Baklava,BalKaymak
 Baklava,Beyti
 Baklava,ImamBayildi
 Baklava,Iskender
@@ -45,8 +47,30 @@ Baklava,Pilav
 Baklava,SigaraBoregi
 Baklava,SuBoregi
 Baklava,Tandir
+BalKaymak,AdanaKebab
+BalKaymak,Baklava
+BalKaymak,Beyti
+BalKaymak,ImamBayildi
+BalKaymak,Iskender
+BalKaymak,IspanakliBorek
+BalKaymak,IspanakliGozleme
+BalKaymak,Karniyarik
+BalKaymak,KiymaliBorek
+BalKaymak,KiymaliGozleme
+BalKaymak,Kokorec
+BalKaymak,Menemen
+BalKaymak,MercimekCorbasi
+BalKaymak,PatatesliBorek
+BalKaymak,PatatesliGozleme
+BalKaymak,PeynirliBorek
+BalKaymak,PeynirliGozleme
+BalKaymak,Pilav
+BalKaymak,SigaraBoregi
+BalKaymak,SuBoregi
+BalKaymak,Tandir
 Beyti,AdanaKebab
 Beyti,Baklava
+Beyti,BalKaymak
 Beyti,ImamBayildi
 Beyti,Iskender
 Beyti,IspanakliBorek
@@ -87,6 +111,7 @@ Hamburger,Cheeseburger
 Hamburger,ChickpeaBurger
 ImamBayildi,AdanaKebab
 ImamBayildi,Baklava
+ImamBayildi,BalKaymak
 ImamBayildi,Beyti
 ImamBayildi,Iskender
 ImamBayildi,IspanakliBorek
@@ -107,6 +132,7 @@ ImamBayildi,SuBoregi
 ImamBayildi,Tandir
 Iskender,AdanaKebab
 Iskender,Baklava
+Iskender,BalKaymak
 Iskender,Beyti
 Iskender,ImamBayildi
 Iskender,IspanakliBorek
@@ -127,6 +153,7 @@ Iskender,SuBoregi
 Iskender,Tandir
 IspanakliBorek,AdanaKebab
 IspanakliBorek,Baklava
+IspanakliBorek,BalKaymak
 IspanakliBorek,Beyti
 IspanakliBorek,ImamBayildi
 IspanakliBorek,Iskender
@@ -147,6 +174,7 @@ IspanakliBorek,SuBoregi
 IspanakliBorek,Tandir
 IspanakliGozleme,AdanaKebab
 IspanakliGozleme,Baklava
+IspanakliGozleme,BalKaymak
 IspanakliGozleme,Beyti
 IspanakliGozleme,ImamBayildi
 IspanakliGozleme,Iskender
@@ -167,6 +195,7 @@ IspanakliGozleme,SuBoregi
 IspanakliGozleme,Tandir
 Karniyarik,AdanaKebab
 Karniyarik,Baklava
+Karniyarik,BalKaymak
 Karniyarik,Beyti
 Karniyarik,ImamBayildi
 Karniyarik,Iskender
@@ -187,6 +216,7 @@ Karniyarik,SuBoregi
 Karniyarik,Tandir
 KiymaliBorek,AdanaKebab
 KiymaliBorek,Baklava
+KiymaliBorek,BalKaymak
 KiymaliBorek,Beyti
 KiymaliBorek,ImamBayildi
 KiymaliBorek,Iskender
@@ -207,6 +237,7 @@ KiymaliBorek,SuBoregi
 KiymaliBorek,Tandir
 KiymaliGozleme,AdanaKebab
 KiymaliGozleme,Baklava
+KiymaliGozleme,BalKaymak
 KiymaliGozleme,Beyti
 KiymaliGozleme,ImamBayildi
 KiymaliGozleme,Iskender
@@ -227,6 +258,7 @@ KiymaliGozleme,SuBoregi
 KiymaliGozleme,Tandir
 Kokorec,AdanaKebab
 Kokorec,Baklava
+Kokorec,BalKaymak
 Kokorec,Beyti
 Kokorec,ImamBayildi
 Kokorec,Iskender
@@ -247,9 +279,11 @@ Kokorec,SuBoregi
 Kokorec,Tandir
 MargheritaPizza,MushroomPizza
 MargheritaPizza,MushroomRisotto
+MargheritaPizza,PannaCotta
 MargheritaPizza,SpaghettiBolognese
 Menemen,AdanaKebab
 Menemen,Baklava
+Menemen,BalKaymak
 Menemen,Beyti
 Menemen,ImamBayildi
 Menemen,Iskender
@@ -270,6 +304,7 @@ Menemen,SuBoregi
 Menemen,Tandir
 MercimekCorbasi,AdanaKebab
 MercimekCorbasi,Baklava
+MercimekCorbasi,BalKaymak
 MercimekCorbasi,Beyti
 MercimekCorbasi,ImamBayildi
 MercimekCorbasi,Iskender
@@ -290,9 +325,11 @@ MercimekCorbasi,SuBoregi
 MercimekCorbasi,Tandir
 MushroomPizza,MargheritaPizza
 MushroomPizza,MushroomRisotto
+MushroomPizza,PannaCotta
 MushroomPizza,SpaghettiBolognese
 MushroomRisotto,MargheritaPizza
 MushroomRisotto,MushroomPizza
+MushroomRisotto,PannaCotta
 MushroomRisotto,SpaghettiBolognese
 PalakPaneer,AlooGobi
 PalakPaneer,Chole
@@ -308,8 +345,13 @@ PaneerCurry,PalakPaneer
 PaneerCurry,Rajma
 PaneerCurry,TomatoSoup
 PaneerCurry,VegBiryani
+PannaCotta,MargheritaPizza
+PannaCotta,MushroomPizza
+PannaCotta,MushroomRisotto
+PannaCotta,SpaghettiBolognese
 PatatesliBorek,AdanaKebab
 PatatesliBorek,Baklava
+PatatesliBorek,BalKaymak
 PatatesliBorek,Beyti
 PatatesliBorek,ImamBayildi
 PatatesliBorek,Iskender
@@ -330,6 +372,7 @@ PatatesliBorek,SuBoregi
 PatatesliBorek,Tandir
 PatatesliGozleme,AdanaKebab
 PatatesliGozleme,Baklava
+PatatesliGozleme,BalKaymak
 PatatesliGozleme,Beyti
 PatatesliGozleme,ImamBayildi
 PatatesliGozleme,Iskender
@@ -350,6 +393,7 @@ PatatesliGozleme,SuBoregi
 PatatesliGozleme,Tandir
 PeynirliBorek,AdanaKebab
 PeynirliBorek,Baklava
+PeynirliBorek,BalKaymak
 PeynirliBorek,Beyti
 PeynirliBorek,ImamBayildi
 PeynirliBorek,Iskender
@@ -370,6 +414,7 @@ PeynirliBorek,SuBoregi
 PeynirliBorek,Tandir
 PeynirliGozleme,AdanaKebab
 PeynirliGozleme,Baklava
+PeynirliGozleme,BalKaymak
 PeynirliGozleme,Beyti
 PeynirliGozleme,ImamBayildi
 PeynirliGozleme,Iskender
@@ -390,6 +435,7 @@ PeynirliGozleme,SuBoregi
 PeynirliGozleme,Tandir
 Pilav,AdanaKebab
 Pilav,Baklava
+Pilav,BalKaymak
 Pilav,Beyti
 Pilav,ImamBayildi
 Pilav,Iskender
@@ -417,6 +463,7 @@ Rajma,TomatoSoup
 Rajma,VegBiryani
 SigaraBoregi,AdanaKebab
 SigaraBoregi,Baklava
+SigaraBoregi,BalKaymak
 SigaraBoregi,Beyti
 SigaraBoregi,ImamBayildi
 SigaraBoregi,Iskender
@@ -438,8 +485,10 @@ SigaraBoregi,Tandir
 SpaghettiBolognese,MargheritaPizza
 SpaghettiBolognese,MushroomPizza
 SpaghettiBolognese,MushroomRisotto
+SpaghettiBolognese,PannaCotta
 SuBoregi,AdanaKebab
 SuBoregi,Baklava
+SuBoregi,BalKaymak
 SuBoregi,Beyti
 SuBoregi,ImamBayildi
 SuBoregi,Iskender
@@ -460,6 +509,7 @@ SuBoregi,SigaraBoregi
 SuBoregi,Tandir
 Tandir,AdanaKebab
 Tandir,Baklava
+Tandir,BalKaymak
 Tandir,Beyti
 Tandir,ImamBayildi
 Tandir,Iskender

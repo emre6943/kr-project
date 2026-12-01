@@ -108,6 +108,9 @@ def main():
     assert_contains("suggest.csv", [("V", "MushroomRisotto")], "liked family -> same cuisine")
     assert_contains("suggestBoth.csv", [("Emre", "Karniyarik")], "dish with two liked things")
     assert_contains("meat.csv", [("LambIntestine",), ("Chicken",)], "meat derived through the hierarchy")
+    assert_contains("vegetarianDish.csv", [("BalKaymak",)], "honey is vegetarian")
+    assert_absent("veganDish.csv", [("BalKaymak",)], "honey is not vegan")
+    assert_absent("vegetarianDish.csv", [("PannaCotta",)], "gelatine is not vegetarian")
     assert_absent("vegetarianDish.csv", [("Kokorec",)], "Kokorec is meat via LambIntestine -> Lamb -> RedMeat -> Meat")
     assert_absent("veganDish.csv", [("PaneerCurry",), ("PalakPaneer",), ("Menemen",)], "vegan exclusions")
     assert_absent("vegetarianDish.csv", [("SpaghettiBolognese",), ("FishAndChips",), ("TuscanChicken",), ("HummusWithVegetables",)], "partial or non-vegetarian exclusions")
@@ -167,7 +170,7 @@ dislikes(DislikeTest,Cheese).
         suggestions = exported("suggest.csv")
         # Liking the Pizza family suggests its members and, through their cuisine, other Italian dishes.
         family_test = {dish for person, dish in suggestions if person == "FamilyTest"}
-        assert family_test == {"MargheritaPizza", "MushroomPizza", "SpaghettiBolognese", "MushroomRisotto"}, family_test
+        assert family_test == {"MargheritaPizza", "MushroomPizza", "SpaghettiBolognese", "MushroomRisotto", "PannaCotta"}, family_test
         assert ("MeatTest", "Iskender") in suggestions
         assert ("MeatTest", "Steak") in suggestions
         assert ("MeatTest", "Chole") not in suggestions

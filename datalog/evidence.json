@@ -8,6 +8,9 @@
       "Baklava"
     ],
     [
+      "BalKaymak"
+    ],
+    [
       "ChickpeaBurger"
     ],
     [
@@ -181,11 +184,19 @@
   "allergy_violations": [
     [
       "TestPerson",
+      "BalKaymak"
+    ],
+    [
+      "TestPerson",
       "PalakPaneer"
     ],
     [
       "TestPerson",
       "PaneerCurry"
+    ],
+    [
+      "TestPerson",
+      "PannaCotta"
     ],
     [
       "TestPerson",
@@ -240,6 +251,10 @@
     [
       "Emre",
       "Baklava"
+    ],
+    [
+      "Emre",
+      "BalKaymak"
     ],
     [
       "Emre",
@@ -396,6 +411,10 @@
     [
       "V",
       "MushroomRisotto"
+    ],
+    [
+      "V",
+      "PannaCotta"
     ],
     [
       "V",

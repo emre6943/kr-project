@@ -12,9 +12,9 @@ This is a manual checklist, not an automated test suite.
 
 | DL Query | Expected concrete dish subclasses (complete set) |
 |---|---|
-| `SuggestionForV` | MargheritaPizza, MushroomPizza, SpaghettiBolognese, MushroomRisotto, TuscanChicken, HummusWithVegetables |
+| `SuggestionForV` | MargheritaPizza, MushroomPizza, SpaghettiBolognese, MushroomRisotto, PannaCotta, TuscanChicken, HummusWithVegetables |
 | `SuggestionForSaketh` | PatatesliBorek, PatatesliGozleme, IspanakliBorek, IspanakliGozleme, AlooGobi, PalakPaneer, VegBiryani |
-| `SuggestionForEmre` | the 21 Turkish dishes (all kebabs, börek and gözleme, Kokorec, Karniyarik, ImamBayildi, Menemen, MercimekCorbasi, Pilav, Baklava), Cheeseburger, Hamburger, ChickpeaBurger, SpaghettiBolognese, Steak, TuscanChicken (27) |
+| `SuggestionForEmre` | the 22 Turkish dishes (all kebabs, börek and gözleme, Kokorec, Karniyarik, ImamBayildi, Menemen, MercimekCorbasi, Pilav, Baklava, BalKaymak), Cheeseburger, Hamburger, ChickpeaBurger, SpaghettiBolognese, Steak, TuscanChicken (28) |
 
 The V query should additionally return the named categories Pizza, Spaghetti and
 ItalianDish. The Emre query should additionally return MeatDish, LambDish, TurkishDish,
@@ -23,7 +23,7 @@ These categories are not extra concrete recipes. No other named categories are e
 FishAndChips must not be inferred as a suggestion for Saketh.
 
 Emre's profile includes the Turkish cuisine because he likes Iskender and Beyti, the same
-way V's includes the Italian cuisine. Nemo's `suggest(Emre, ?Dish)` returns the same 27 dishes.
+way V's includes the Italian cuisine. Nemo's `suggest(Emre, ?Dish)` returns the same 28 dishes.
 
 ## Diet and ingredient checks
 
@@ -49,7 +49,7 @@ Observed with HermiT (ROBOT 1.9.8, `--include-indirect true`):
 | `SuggestionForAnshulRao` | AlooGobi, ChickpeaBurger, Chole, DalTadka, MercimekCorbasi, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
 | `IndianDish` | AlooGobi, Chole, DalTadka, PalakPaneer, PaneerCurry, Rajma, TomatoSoup, VegBiryani |
 | `VeganDish` | AlooGobi, ChickpeaBurger, Chole, DalTadka, ImamBayildi, PatatesliBorek, PatatesliGozleme, Rajma |
-| `VegetarianDish` | all eight Indian dishes, plus 18 other closed vegetarian dishes (26 in total, including Baklava) |
+| `VegetarianDish` | all eight Indian dishes, plus 19 other closed vegetarian dishes (27 in total, including Baklava and BalKaymak) |
 
 ChickpeaBurger and MercimekCorbasi are suggested because their main ingredient (chickpea,
 lentil) is the main ingredient of a dish AnshulRao likes (Chole, DalTadka). Nemo's
@@ -81,7 +81,7 @@ These instance queries check the likes assertions, independently of suggestion p
 | DL Query (Subclasses) | Concrete dishes returned |
 |---|---|
 | `LactoseFreeDish` | AdanaKebab, AlooGobi, ChickpeaBurger, Chole, DalTadka, FishAndChips, Hamburger, ImamBayildi, Karniyarik, KiymaliBorek, Kokorec, Menemen, PatatesliBorek, PatatesliGozleme, Rajma, SpaghettiBolognese, Tandir (17) |
-| `NutFreeDish` | every closed dish except Baklava (38) |
+| `NutFreeDish` | every closed dish except Baklava (40) |
 | `Dish and (hasIngredient some Mushroom) and (hasIngredient some Cheese)` | MushroomPizza, MushroomRisotto |
 | `LambDish` | AdanaKebab, Beyti, Kokorec, Tandir |
 | `Dish and (hasMainIngredient some Meat)` | AdanaKebab, Beyti, Cheeseburger, Hamburger, Iskender, Kokorec, Steak, Tandir |
@@ -117,7 +117,7 @@ class stays empty. Spices are a separate `Spice` category, so they do not count.
 ## Live verification status
 
 Checked from the command line with HermiT via ROBOT: the ontology is consistent, has no
-unsatisfiable named classes and is in OWL 2 DL (148 classes, 443 logical axioms). The class
+unsatisfiable named classes and is in OWL 2 DL (161 classes, 473 logical axioms). The class
 lists above are from that run. Protégé screenshots and the reasoning time are still to be
 captured for the report.
 
@@ -132,3 +132,21 @@ captured for the report.
 
 `BurgerBun SubClassOf: isIngredientOf only Burger` uses the inverse of `hasIngredient`. A new
 class `Dish and (hasIngredient some BurgerBun)` is inferred to be a `Burger`, without stating it.
+
+## Salt, water, sugar and oil
+
+`Salt` and `Water` are `Mineral`, `Sugar` and `VegetableOil` (with `OliveOil`) are plant
+ingredients. `VeganDish` allows minerals, so ImamBayildi (olive oil) stays vegan and Pilav
+(water, salt, butter) stays vegetarian. The diet lists above are unchanged.
+
+## Honey and gelatine
+
+`Honey` and `Gelatine` are `OtherAnimalProduct`: never vegan. `VegetarianDish` excludes
+gelatine by name, so:
+
+| Dish | VegetarianDish | VeganDish |
+|---|---|---|
+| BalKaymak (honey, cream) | yes | no |
+| PannaCotta (cream, sugar, gelatine) | no | no |
+
+Nemo returns the same.

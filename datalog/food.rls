@@ -1,6 +1,9 @@
 % Food knowledge base in Nemo Datalog
 % Ground facts use predicate(arguments).
 
+% Recipes are simplified on purpose, exactly as in the OWL file: salt, water, sugar and oil
+% appear only where they define the dish, and optional steps (an egg, milk or butter wash
+% on borek and gozleme, ghee in a dal tadka) are left out.
 % Dishes
 Dish(PaneerCurry).
 Dish(VegBiryani).
@@ -43,6 +46,8 @@ Dish(MushroomRisotto).
 Dish(Omelette).
 Dish(TuscanChicken).
 Dish(HummusWithVegetables).
+Dish(BalKaymak).
+Dish(PannaCotta).
 
 % Ingredient membership
 ingredient(PaneerCurry,Paneer).
@@ -68,6 +73,7 @@ ingredient(TomatoSoup,Onion).
 ingredient(TomatoSoup,Garlic).
 ingredient(TomatoSoup,Cream).
 ingredient(TomatoSoup,Coriander).
+ingredient(TomatoSoup,Water).
 
 ingredient(Chole,Chickpea).
 ingredient(Chole,Tomato).
@@ -100,6 +106,7 @@ ingredient(AlooGobi,Onion).
 ingredient(AlooGobi,Ginger).
 ingredient(AlooGobi,Cumin).
 ingredient(AlooGobi,Coriander).
+ingredient(AlooGobi,Turmeric).
 
 ingredient(PalakPaneer,Paneer).
 ingredient(PalakPaneer,Spinach).
@@ -129,6 +136,7 @@ ingredient(ImamBayildi,Eggplant).
 ingredient(ImamBayildi,Tomato).
 ingredient(ImamBayildi,Onion).
 ingredient(ImamBayildi,Garlic).
+ingredient(ImamBayildi,OliveOil).
 ingredient(ChickpeaBurger,Chickpea).
 ingredient(ChickpeaBurger,BurgerBun).
 ingredient(ChickpeaBurger,Onion).
@@ -216,11 +224,15 @@ ingredient(MercimekCorbasi,Lentil).
 ingredient(MercimekCorbasi,Onion).
 ingredient(MercimekCorbasi,Carrot).
 ingredient(MercimekCorbasi,Butter).
+ingredient(MercimekCorbasi,Water).
 ingredient(Pilav,Rice).
 ingredient(Pilav,Butter).
+ingredient(Pilav,Water).
+ingredient(Pilav,Salt).
 ingredient(Baklava,Pistachio).
 ingredient(Baklava,Yufka).
 ingredient(Baklava,Butter).
+ingredient(Baklava,Sugar).
 
 ingredient(Hamburger,BurgerBun).
 ingredient(Hamburger,Beef).
@@ -246,6 +258,13 @@ ingredient(Omelette,Butter).
 ingredient(TuscanChicken,Chicken).
 ingredient(HummusWithVegetables,Chickpea).
 ingredient(HummusWithVegetables,Vegetable).
+
+ingredient(BalKaymak,Honey).
+ingredient(BalKaymak,Cream).
+
+ingredient(PannaCotta,Cream).
+ingredient(PannaCotta,Sugar).
+ingredient(PannaCotta,Gelatine).
 
 % Partial recipes intentionally have unknown additional ingredients.
 partialDish(TuscanChicken).
@@ -319,6 +338,18 @@ isA(Chickpea,Legume).
 isA(Lentil,Legume).
 isA(KidneyBean,Legume).
 isA(Vegetable,PlantIngredient).
+isA(VegetableOil,PlantIngredient).
+isA(Sugar,PlantIngredient).
+isA(OliveOil,VegetableOil).
+% Honey and gelatine are animal products outside the other categories: never vegan.
+% Honey is vegetarian, gelatine (animal skin and bones) is not.
+isA(Honey,OtherAnimalProduct).
+isA(Gelatine,OtherAnimalProduct).
+isA(Caviar,Seafood).
+isA(Turmeric,Spice).
+% Minerals are neither plant nor animal and are allowed in every diet.
+isA(Salt,Mineral).
+isA(Water,Mineral).
 isA(Fruit,PlantIngredient).
 isA(Grain,PlantIngredient).
 isA(Legume,PlantIngredient).
@@ -375,6 +406,8 @@ cuisine(Hamburger,American).
 cuisine(Cheeseburger,American).
 cuisine(ChickpeaBurger,American).
 cuisine(MushroomRisotto,Italian).
+cuisine(BalKaymak,Turkish).
+cuisine(PannaCotta,Italian).
 
 % People and likes
 vegetarianPerson(Saketh).
@@ -436,13 +469,14 @@ dietViolation(?Person,?Dish) :- vegetarianPerson(?Person), Dish(?Dish), ~vegetar
 safeSuggestion(?Person,?Dish) :- suggest(?Person,?Dish), ~partialDish(?Dish), ~dietViolation(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
 vegetarianSafeSuggestion(?Person,?Dish) :- vegetarianSuggestion(?Person,?Dish), ~allergyViolation(?Person,?Dish), ~dislikeViolation(?Person,?Dish).
 
-% Vegetarian dishes: a complete recipe that contains neither meat nor seafood.
-vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Meat), ~containsIngredient(?Dish,Seafood).
+% Vegetarian dishes: a complete recipe that contains no meat, no seafood and no gelatine.
+vegetarianDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~containsIngredient(?Dish,Meat), ~containsIngredient(?Dish,Seafood), ~containsIngredient(?Dish,Gelatine).
 
 % Vegan dishes, defined positively like the OWL class VeganDish: every ingredient is a
-% plant or a mushroom. An ingredient without a category (Pesto) therefore blocks vegan.
+% plant, a mushroom or a mineral. An ingredient without a category (Pesto) therefore blocks vegan.
 veganIngredient(?Ingredient) :- kindOf(?Ingredient,PlantIngredient).
 veganIngredient(?Ingredient) :- kindOf(?Ingredient,Mushroom).
+veganIngredient(?Ingredient) :- kindOf(?Ingredient,Mineral).
 nonVeganDish(?Dish) :- ingredient(?Dish,?Ingredient), ~veganIngredient(?Ingredient).
 veganDish(?Dish) :- Dish(?Dish), ~partialDish(?Dish), ~nonVeganDish(?Dish).
 
@@ -525,6 +559,8 @@ family(Spaghetti,SpaghettiBolognese).
 
 mainIngredient(AdanaKebab,Lamb).
 mainIngredient(Kokorec,LambIntestine).
+mainIngredient(BalKaymak,Honey).
+mainIngredient(PannaCotta,Cream).
 mainIngredient(Beyti,Lamb).
 mainIngredient(Tandir,Lamb).
 mainIngredient(Karniyarik,Eggplant).
