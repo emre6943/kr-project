@@ -1,41 +1,41 @@
 case_id,question,formalism,expected,mode,actual
 E01,Which dishes are known to be vegan?,OWL,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; PatatesliBorek; PatatesliGozleme; Rajma,general query,
-E01,Which dishes are known to be vegan?,Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; PatatesliBorek; PatatesliGozleme; Rajma,general rule,
+E01,Which dishes are known to be vegan?,Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; PatatesliBorek; PatatesliGozleme; Rajma,general rule,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; PatatesliBorek; PatatesliGozleme; Rajma
 E02,Which of BalKaymak and PannaCotta are vegetarian?,OWL,BalKaymak,general query,
-E02,Which of BalKaymak and PannaCotta are vegetarian?,Datalog,BalKaymak,general rule,
+E02,Which of BalKaymak and PannaCotta are vegetarian?,Datalog,BalKaymak,general rule,BalKaymak
 E03,Which incomplete recipes are known to be vegetarian: TuscanChicken or HummusWithVegetables?,OWL,EMPTY,general query,
-E03,Which incomplete recipes are known to be vegetarian: TuscanChicken or HummusWithVegetables?,Datalog,EMPTY,general rule,
+E03,Which incomplete recipes are known to be vegetarian: TuscanChicken or HummusWithVegetables?,Datalog,EMPTY,general rule,EMPTY
 E04,Which dishes contain both mushrooms and cheese?,OWL,MushroomPizza; MushroomRisotto,general query,
-E04,Which dishes contain both mushrooms and cheese?,Datalog,MushroomPizza; MushroomRisotto,general rule,
+E04,Which dishes contain both mushrooms and cheese?,Datalog,MushroomPizza; MushroomRisotto,general rule,MushroomPizza; MushroomRisotto
 E05,"Which dishes match Saketh: vegetarian, likes potato or spinach?",OWL,AlooGobi; IspanakliBorek; IspanakliGozleme; PalakPaneer; PatatesliBorek; PatatesliGozleme; VegBiryani,manual profile,
-E05,"Which dishes match Saketh: vegetarian, likes potato or spinach?",Datalog,AlooGobi; IspanakliBorek; IspanakliGozleme; PalakPaneer; PatatesliBorek; PatatesliGozleme; VegBiryani,general rule,
+E05,"Which dishes match Saketh: vegetarian, likes potato or spinach?",Datalog,AlooGobi; IspanakliBorek; IspanakliGozleme; PalakPaneer; PatatesliBorek; PatatesliGozleme; VegBiryani,general rule,AlooGobi; IspanakliBorek; IspanakliGozleme; PalakPaneer; PatatesliBorek; PatatesliGozleme; VegBiryani
 E06,"Which vegetarian dishes match AnshulRao: liked Indian dishes, their cuisine or main ingredients?",OWL,AlooGobi; ChickpeaBurger; Chole; DalTadka; MercimekCorbasi; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,manual profile,
-E06,"Which vegetarian dishes match AnshulRao: liked Indian dishes, their cuisine or main ingredients?",Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; MercimekCorbasi; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,general rule,
+E06,"Which vegetarian dishes match AnshulRao: liked Indian dishes, their cuisine or main ingredients?",Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; MercimekCorbasi; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,general rule,AlooGobi; ChickpeaBurger; Chole; DalTadka; MercimekCorbasi; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani
 E07,"Which dishes match V's current profile: directly liked dishes, pesto, liked families or Italian cuisine?",OWL,HummusWithVegetables; MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta; SpaghettiBolognese; TuscanChicken,manual profile,
-E07,"Which dishes match V's current profile: directly liked dishes, pesto, liked families or Italian cuisine?",Datalog,HummusWithVegetables; MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta; SpaghettiBolognese; TuscanChicken,general rule,
+E07,"Which dishes match V's current profile: directly liked dishes, pesto, liked families or Italian cuisine?",Datalog,HummusWithVegetables; MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta; SpaghettiBolognese; TuscanChicken,general rule,HummusWithVegetables; MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta; SpaghettiBolognese; TuscanChicken
 E08,"Which of FishAndChips, PaneerCurry and TuscanChicken are known to be dairy-free?",OWL,FishAndChips,general query,
-E08,"Which of FishAndChips, PaneerCurry and TuscanChicken are known to be dairy-free?",Datalog,FishAndChips,general rule,
+E08,"Which of FishAndChips, PaneerCurry and TuscanChicken are known to be dairy-free?",Datalog,FishAndChips,general rule,FishAndChips
 E09,"Which of Baklava, PaneerCurry and HummusWithVegetables are known to be tree-nut-free?",OWL,PaneerCurry,general query,
-E09,"Which of Baklava, PaneerCurry and HummusWithVegetables are known to be tree-nut-free?",Datalog,PaneerCurry,general rule,
-E10,"Which TestPerson candidates remain after excluding cream allergy, cheese dislike and incomplete recipes?",OWL,AlooGobi; Chole; DalTadka; Rajma; VegBiryani,outside implementation,
-E10,"Which TestPerson candidates remain after excluding cream allergy, cheese dislike and incomplete recipes?",Datalog,AlooGobi; Chole; DalTadka; Rajma; VegBiryani,general rule,
+E09,"Which of Baklava, PaneerCurry and HummusWithVegetables are known to be tree-nut-free?",Datalog,PaneerCurry,general rule,PaneerCurry
+E10,"Which TestPerson candidates remain after excluding cream allergy, cheese dislike and incomplete recipes?",OWL,AlooGobi; Chole; DalTadka; Rajma; VegBiryani,outside implementation,N/A
+E10,"Which TestPerson candidates remain after excluding cream allergy, cheese dislike and incomplete recipes?",Datalog,AlooGobi; Chole; DalTadka; Rajma; VegBiryani,general rule,AlooGobi; Chole; DalTadka; Rajma; VegBiryani
 E11,Which dishes are known to contain meat?,OWL,AdanaKebab; Beyti; Cheeseburger; Hamburger; Iskender; Karniyarik; KiymaliBorek; KiymaliGozleme; Kokorec; SpaghettiBolognese; Steak; Tandir; TuscanChicken,general query,
-E11,Which dishes are known to contain meat?,Datalog,AdanaKebab; Beyti; Cheeseburger; Hamburger; Iskender; Karniyarik; KiymaliBorek; KiymaliGozleme; Kokorec; SpaghettiBolognese; Steak; Tandir; TuscanChicken,general rule,
+E11,Which dishes are known to contain meat?,Datalog,AdanaKebab; Beyti; Cheeseburger; Hamburger; Iskender; Karniyarik; KiymaliBorek; KiymaliGozleme; Kokorec; SpaghettiBolognese; Steak; Tandir; TuscanChicken,general rule,AdanaKebab; Beyti; Cheeseburger; Hamburger; Iskender; Karniyarik; KiymaliBorek; KiymaliGozleme; Kokorec; SpaghettiBolognese; Steak; Tandir; TuscanChicken
 E12,Which vegetarian dishes contain tomatoes?,OWL,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; MargheritaPizza; Menemen; MushroomPizza; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,general query,
-E12,Which vegetarian dishes contain tomatoes?,Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; MargheritaPizza; Menemen; MushroomPizza; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,general rule,
+E12,Which vegetarian dishes contain tomatoes?,Datalog,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; MargheritaPizza; Menemen; MushroomPizza; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani,general rule,AlooGobi; ChickpeaBurger; Chole; DalTadka; ImamBayildi; MargheritaPizza; Menemen; MushroomPizza; PalakPaneer; PaneerCurry; Rajma; TomatoSoup; VegBiryani
 E13,Which other dishes share the cuisine of SpaghettiBolognese (Italian)?,OWL,MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta,general query,
-E13,Which other dishes share the cuisine of SpaghettiBolognese (Italian)?,Datalog,MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta,general rule,
+E13,Which other dishes share the cuisine of SpaghettiBolognese (Italian)?,Datalog,MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta,general rule,MargheritaPizza; MushroomPizza; MushroomRisotto; PannaCotta
 E14,"Which dishes are known to contain lamb, including ingredients classified under lamb?",OWL,AdanaKebab; Beyti; Kokorec; Tandir,general query,
-E14,"Which dishes are known to contain lamb, including ingredients classified under lamb?",Datalog,AdanaKebab; Beyti; Kokorec; Tandir,general rule,
+E14,"Which dishes are known to contain lamb, including ingredients classified under lamb?",Datalog,AdanaKebab; Beyti; Kokorec; Tandir,general rule,AdanaKebab; Beyti; Kokorec; Tandir
 E15,"Is Iskender known to contain lamb specifically, rather than lamb or beef?",OWL,EMPTY,general query,
-E15,"Is Iskender known to contain lamb specifically, rather than lamb or beef?",Datalog,EMPTY,general rule,
+E15,"Is Iskender known to contain lamb specifically, rather than lamb or beef?",Datalog,EMPTY,general rule,EMPTY
 E16,Which dishes are known to contain pesto?,OWL,EMPTY,general query,
-E16,Which dishes are known to contain pesto?,Datalog,EMPTY,general rule,
+E16,Which dishes are known to contain pesto?,Datalog,EMPTY,general rule,EMPTY
 E17,Which dishes are known to be vegetarian?,OWL,AlooGobi; Baklava; BalKaymak; ChickpeaBurger; Chole; DalTadka; ImamBayildi; IspanakliBorek; IspanakliGozleme; MargheritaPizza; Menemen; MercimekCorbasi; MushroomPizza; MushroomRisotto; Omelette; PalakPaneer; PaneerCurry; PatatesliBorek; PatatesliGozleme; PeynirliBorek; PeynirliGozleme; Pilav; Rajma; SigaraBoregi; SuBoregi; TomatoSoup; VegBiryani,general query,
-E17,Which dishes are known to be vegetarian?,Datalog,AlooGobi; Baklava; BalKaymak; ChickpeaBurger; Chole; DalTadka; ImamBayildi; IspanakliBorek; IspanakliGozleme; MargheritaPizza; Menemen; MercimekCorbasi; MushroomPizza; MushroomRisotto; Omelette; PalakPaneer; PaneerCurry; PatatesliBorek; PatatesliGozleme; PeynirliBorek; PeynirliGozleme; Pilav; Rajma; SigaraBoregi; SuBoregi; TomatoSoup; VegBiryani,general rule,
+E17,Which dishes are known to be vegetarian?,Datalog,AlooGobi; Baklava; BalKaymak; ChickpeaBurger; Chole; DalTadka; ImamBayildi; IspanakliBorek; IspanakliGozleme; MargheritaPizza; Menemen; MercimekCorbasi; MushroomPizza; MushroomRisotto; Omelette; PalakPaneer; PaneerCurry; PatatesliBorek; PatatesliGozleme; PeynirliBorek; PeynirliGozleme; Pilav; Rajma; SigaraBoregi; SuBoregi; TomatoSoup; VegBiryani,general rule,AlooGobi; Baklava; BalKaymak; ChickpeaBurger; Chole; DalTadka; ImamBayildi; IspanakliBorek; IspanakliGozleme; MargheritaPizza; Menemen; MercimekCorbasi; MushroomPizza; MushroomRisotto; Omelette; PalakPaneer; PaneerCurry; PatatesliBorek; PatatesliGozleme; PeynirliBorek; PeynirliGozleme; Pilav; Rajma; SigaraBoregi; SuBoregi; TomatoSoup; VegBiryani
 E18,"Which of Baklava, PaneerCurry, FishAndChips and HummusWithVegetables are known to be both dairy-free and tree-nut-free?",OWL,FishAndChips,general query,
-E18,"Which of Baklava, PaneerCurry, FishAndChips and HummusWithVegetables are known to be both dairy-free and tree-nut-free?",Datalog,FishAndChips,general rule,
+E18,"Which of Baklava, PaneerCurry, FishAndChips and HummusWithVegetables are known to be both dairy-free and tree-nut-free?",Datalog,FishAndChips,general rule,FishAndChips
 E19,"Which of BalKaymak (honey and cream), PannaCotta (gelatine and cream) and Chole are known to be vegan?",OWL,Chole,general query,
-E19,"Which of BalKaymak (honey and cream), PannaCotta (gelatine and cream) and Chole are known to be vegan?",Datalog,Chole,general rule,
+E19,"Which of BalKaymak (honey and cream), PannaCotta (gelatine and cream) and Chole are known to be vegan?",Datalog,Chole,general rule,Chole
 E20,"Which dishes contain both eggplant and meat, the two ingredient preferences stated for Emre?",OWL,Karniyarik,general query,
-E20,"Which dishes contain both eggplant and meat, the two ingredient preferences stated for Emre?",Datalog,Karniyarik,general rule,
+E20,"Which dishes contain both eggplant and meat, the two ingredient preferences stated for Emre?",Datalog,Karniyarik,general rule,Karniyarik
