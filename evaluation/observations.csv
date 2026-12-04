@@ -39,3 +39,11 @@ E19,"Which of BalKaymak (honey and cream), PannaCotta (gelatine and cream) and C
 E19,"Which of BalKaymak (honey and cream), PannaCotta (gelatine and cream) and Chole are known to be vegan?",Datalog,Chole,general rule,Chole
 E20,"Which dishes contain both eggplant and meat, the two ingredient preferences stated for Emre?",OWL,Karniyarik,general query,
 E20,"Which dishes contain both eggplant and meat, the two ingredient preferences stated for Emre?",Datalog,Karniyarik,general rule,Karniyarik
+E21,Can a vegan dish contain cheese?,OWL,UNSATISFIABLE,satisfiability check,
+E21,Can a vegan dish contain cheese?,Datalog,UNSATISFIABLE,outside implementation,N/A
+E22,Can a dish be both Turkish and Italian?,OWL,UNSATISFIABLE,satisfiability check,
+E22,Can a dish be both Turkish and Italian?,Datalog,UNSATISFIABLE,outside implementation,N/A
+E23,Which dishes are known to have meat as their main ingredient?,OWL,AdanaKebab; Beyti; Cheeseburger; Hamburger; Iskender; Kokorec; Steak; Tandir,general query,
+E23,Which dishes are known to have meat as their main ingredient?,Datalog,AdanaKebab; Beyti; Cheeseburger; Hamburger; Kokorec; Steak; Tandir,general rule,
+E24,Which incomplete recipes are known to be vegan: TuscanChicken or HummusWithVegetables?,OWL,EMPTY,general query,
+E24,Which incomplete recipes are known to be vegan: TuscanChicken or HummusWithVegetables?,Datalog,EMPTY,general rule,

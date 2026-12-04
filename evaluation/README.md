@@ -4,9 +4,10 @@ Check whether OWL and Datalog return the expected answers, and how they answer e
 
 1. Open [observations.csv](observations.csv). Each question has two rows: OWL and Datalog.
    Review `expected` against the recipes before checking results.
-2. Find the query or CSV filter for its ID (E01-E20) in [cases.md](cases.md).
+2. Find the query or CSV filter for its ID (E01-E24) in [cases.md](cases.md).
 3. **OWL:** open `ontology/food.omn` in Protege, start HermiT, then use **DL Query**.
    Select **Subclasses**, disable **Direct** and execute the query.
+   Exception: E21/E22 check class satisfiability; follow their instructions in `cases.md`.
    Record concrete dishes only; ignore families, diet classes and `owl:Nothing`.
    Where the case lists a limited set of dishes, keep only those.
 4. **Datalog:** run `python datalog/test_nemo.py` from the repository root.
@@ -18,11 +19,13 @@ Check whether OWL and Datalog return the expected answers, and how they answer e
 |---|---|
 | `case_id`, `question` | Test ID and question |
 | `formalism` | OWL or Datalog |
-| `expected` | Expected dish names |
-| `mode` | General query/rule, person-specific manual profile, or outside implementation |
-| `actual` | Returned names; `EMPTY` = no dishes, blank = not checked |
+| `expected` | Expected dish names, or `UNSATISFIABLE` for E21/E22 |
+| `mode` | General query/rule, person-specific manual profile, satisfiability check, or outside implementation |
+| `actual` | Returned names; `EMPTY` = no dishes; `UNSATISFIABLE`/`SATISFIABLE` for E21/E22; `N/A` = not implemented; blank = not checked |
 
-E10 is not implemented in OWL: enter `N/A` in `actual`. Do not count it as a wrong answer.
+E10 is not implemented in OWL; E21/E22 are not implemented in Datalog.
+Use `N/A`, not a wrong or empty answer. Expected results describe the target answer;
+`N/A` records missing implementation. E23 has different expected sets by design (see `cases.md`).
 An empty result for an incomplete recipe means its diet is unknown, not disproved.
 
 E10 uses an allergy to Cream specifically, not all dairy, and a dislike of Cheese.
