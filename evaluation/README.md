@@ -2,6 +2,25 @@
 
 Check whether OWL and Datalog return the expected answers, and how they answer each question.
 
+## Automatic run
+
+From the repository root:
+
+```sh
+python evaluation/evaluate.py
+```
+
+It runs every case in both formalisms: the DL queries below in HermiT, using the Java, OWL API
+and HermiT bundled with Protégé (no JDK needed), and the Nemo filters on a fresh
+`datalog/test_nemo.py` run. It fills in the `actual` column of `observations.csv`, writes
+[summary.md](summary.md) (match table plus the CQ5 totals) and exits non-zero if any case
+differs from `expected`. If Protégé is not in its default location, pass
+`--protege PATH` (the folder holding `bundles/` and `plugins/`; on macOS
+`Protégé.app/Contents`). After editing `tools/owl/DLQuery.java`, run once with `--rebuild`
+(needs a JDK 11+).
+
+## Manual check
+
 1. Open [observations.csv](observations.csv). Each question has two rows: OWL and Datalog.
    Review `expected` against the recipes before checking results.
 2. Find the query or CSV filter for its ID (E01-E24) in [cases.md](cases.md).
